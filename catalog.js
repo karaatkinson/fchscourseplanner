@@ -520,8 +520,6 @@ function plannerBlock(c) {
   if (c.special_diploma_note) inner += `<p>${gEsc(c.special_diploma_note)}</p>`;
   const dependents = coursesThatRequire(c.id);
   if (dependents.length) inner += '<p><strong>This course is a prerequisite for:</strong></p><ul>' + dependents.map(d => `<li>${courseLink(d.id, d.title)}</li>`).join('') + '</ul>';
-  const checked = (c.prerequisites || []).filter(p => typeof p === 'string' || p.type === 'any_of');
-  if (checked.length) inner += `<p style="color:var(--ink-dim);font-size:0.82rem;">The planner checks for: ${checked.map(p => typeof p === 'string' ? gEsc(coursesById[p]?.title || p) : (p.courses || []).map(x => gEsc(coursesById[x]?.title || x)).join(' or ')).join('; ')}</p>`;
   if (c._review && c._review.length) inner += `<div class="review-box"><strong>Needs review</strong> — check with your counselor before relying on this:<ul>${c._review.map(n => `<li>${gEsc(n)}</li>`).join('')}</ul></div>`;
   return gBlock('For Your Plan', inner);
 }
