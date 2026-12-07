@@ -1,49 +1,50 @@
 # **English Language Arts Department \| Course Overview**
 
 **Department:** English Language Arts     **School Year:** 2027–2028  
+\*\*Department Resources: [This Course Is For You If…](https://docs.google.com/presentation/d/1ck9MsitGQnLYdtPzhLs3ruBkty9gyS00N1V80Z9lzSw/edit?slide=id.g3122599e5be_0_355#slide=id.g3122599e5be_0_355)  
 \*Unless a specific level is named, any level of a prerequisite course (regular or Honors) meets the requirement.
 
 ## **Department Course Overview Table**
 
-| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | NCAA |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| English 9 | N/A |  | 9 | 2 sem / 2 cr | 1 | None | No | No | Yes |
-| English 9 Honors | N/A |  | 9 | 2 sem / 2 cr | 1 | None (rec. A/B in 8th gr. English) | No | No | Yes |
-| English 9 Early College | N/A |  | 9 | 2 sem / 2 cr | 1 | Early College Cohort admittance | No | No | Yes |
-| English 10 | N/A |  | 10 | 2 sem / 2 cr | 1 | English 9 | No | No | Yes |
-| English 10 Honors | N/A |  | 10 | 2 sem / 2 cr | 1 | English 9 | No | No | Yes |
-| English 10 Early College | N/A |  | 10 | 2 sem / 2 cr | 1 | Early College Cohort admittance | No | No | Yes |
-| English 11 | N/A |  | 11 | 2 sem / 2 cr | 1 | English 10 | No | No | Yes |
-| Dual Credit Composition | N/A |  | 11–12 | 2 sem / 2 cr | 1 | English 10 | Yes | No | Yes |
-| Dual Credit Composition Early College | N/A |  | 11 | 2 sem / 2 cr | 1 | Early College Cohort admittance | Yes | No | Yes |
-| English 11 AP Language & Composition | N/A |  | 11 | 2 sem / 2 cr | 1 | English 10 | No | Yes | Yes |
-| Themes in Literature: End of the World | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No | Yes |
-| Themes in Literature: True Crime | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No | Yes |
-| Themes in Literature: Sports and Society | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No | Yes |
-| Themes in Literature: Monsters and the Monstrous | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No | Yes |
-| Themes in Literature: World Mythology | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No | Yes |
-| Themes in Literature: Fantasy | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No | Yes |
-| Indiana Literature (Hoosier Hysteria) | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No | Yes |
-| Film Literature | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No | Yes |
-| English 12 | N/A |  | 12 | 1 sem / 1 cr | 1 | 6 high school ELA credits | No | No | Yes |
-| English 12 AP Literature & Composition | N/A |  | 12 | 2 sem / 2 cr | 1 | 6 HS ELA credits (rec. AP Lang or DC Comp) | No | Yes | Yes |
-| Creative Writing | N/A |  | 9–12 | 1 sem / 1 cr | 1 | None | No | No | Yes |
-| Speech Dual Credit | N/A |  | 10–12 | 1 sem / 1 cr | 1 | None; DC eligibility applies | Yes | No | Yes |
-| Creative Writing Dual Credit | N/A |  | 12 | 1 sem / 1 cr | 1 | DC Comp Sem 1 (C+) or AP Lang (3+) | Yes | No | Yes |
-| World Literature Dual Credit | N/A |  | 12 | 1 sem / 1 cr | 1 | DC Comp Sem 1 (C+) or AP Lang (3+) | Yes | No | Yes |
-| Speech | N/A |  | 9–12 | 1 sem / 1 cr | 1 | None | No | No | Yes |
-| Journalism | N/A |  | 9–12 | 1 sem / 1 cr | 1 | None (rec. A/B in English) | No | No | Yes |
-| Linguistics | N/A |  | 10–12 | 1 sem / 1 cr | 1 | English 9 | No | No | Yes |
-| Technical Communication | N/A |  | 12 | 1 sem / 1 cr | 1 | 4 high school ELA credits | No | No | No |
-| Student Media (Yearbook) | N/A |  | 10–12 | 2 sem / 2 cr | 1 | English 9 \+ teacher approval | No | No | No |
-| Library Media | N/A |  | 9–12 | 1 sem / 1 cr | 1 | None | No | No | No |
-| Library Media/Career Exploration Internship | N/A |  | 10–12 | 1–2 sem / 1–2 cr | Up to 6 credits | Library Media | No | No | No |
-| Principles of Broadcasting | Radio & Television |  | 9–12 | 2 sem / 2 cr | 1 | None | No | No | No |
-| Audio and Video Production Essentials | Radio & Television | 130 | 10–12 | 2 sem / 2 cr | 1 | Principles of Broadcasting | No | No | No |
-| Mass Media Production | Radio & Television | 130 | 10–12 | 2 sem / 2 cr | 1 | Audio and Video Production Essentials | No | No | No |
-| Radio & TV Broadcasting Capstone | Radio & Television | 130 | 10–12 | 2 sem / 2 cr | 1 | Mass Media Production | No | No | No |
-| Arts, AV Tech and Communication: Special Topics | N/A |  | 11–12 | 2 sem / 2 cr | 1 | Radio & TV Broadcasting Capstone | No | No | No |
-| Student Media (Broadcasting) | N/A |  | 10–12 | 1 sem / 1 cr | 1 | Principles of Broadcasting or Journalism | No | No | No |
+| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | Indiana College Core | NCAA |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| English 9 | N/A |  | 9 | 2 sem / 2 cr | 1 | None | No | No |  | Yes |
+| English 9 Honors | N/A |  | 9 | 2 sem / 2 cr | 1 | None (rec. A/B in 8th gr. English) | No | No |  | Yes |
+| English 9 Early College | N/A |  | 9 | 2 sem / 2 cr | 1 | Early College Cohort admittance | No | No |  | Yes |
+| English 10 | N/A |  | 10 | 2 sem / 2 cr | 1 | English 9 | No | No |  | Yes |
+| English 10 Honors | N/A |  | 10 | 2 sem / 2 cr | 1 | English 9 | No | No |  | Yes |
+| English 10 Early College | N/A |  | 10 | 2 sem / 2 cr | 1 | Early College Cohort admittance | No | No |  | Yes |
+| English 11 | N/A |  | 11 | 2 sem / 2 cr | 1 | English 10 | No | No |  | Yes |
+| Dual Credit Composition | N/A |  | 11–12 | 2 sem / 2 cr | 1 | English 10 | Yes | No | Yes | Yes |
+| Dual Credit Composition Early College | N/A |  | 11 | 2 sem / 2 cr | 1 | Early College Cohort admittance | Yes | No | Yes | Yes |
+| English 11 AP Language & Composition | N/A |  | 11 | 2 sem / 2 cr | 1 | English 10 | No | Yes | Yes | Yes |
+| Themes in Literature: End of the World | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No |  | Yes |
+| Themes in Literature: True Crime | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No |  | Yes |
+| Themes in Literature: Sports and Society | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No |  | Yes |
+| Themes in Literature: Monsters and the Monstrous | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No |  | Yes |
+| Themes in Literature: World Mythology | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No |  | Yes |
+| Themes in Literature: Fantasy | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No |  | Yes |
+| Indiana Literature (Hoosier Hysteria) | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No |  | Yes |
+| Film Literature | N/A |  | 11–12 | 1 sem / 1 cr | 1 | English 10 | No | No |  | Yes |
+| English 12 | N/A |  | 12 | 1 sem / 1 cr | 1 | 6 high school ELA credits | No | No |  | Yes |
+| English 12 AP Literature & Composition | N/A |  | 12 | 2 sem / 2 cr | 1 | 6 HS ELA credits (rec. AP Lang or DC Comp) | No | Yes | Yes | Yes |
+| Creative Writing | N/A |  | 9–12 | 1 sem / 1 cr | 1 | None | No | No |  | Yes |
+| Speech Dual Credit | N/A |  | 10–12 | 1 sem / 1 cr | 1 | None; DC eligibility applies | Yes | No | Yes | Yes |
+| Creative Writing Dual Credit | N/A |  | 12 | 1 sem / 1 cr | 1 | DC Comp Sem 1 (C+) or AP Lang (3+) | Yes | No | Yes | Yes |
+| World Literature Dual Credit | N/A |  | 12 | 1 sem / 1 cr | 1 | DC Comp Sem 1 (C+) or AP Lang (3+) | Yes | No | Yes | Yes |
+| Speech | N/A |  | 9–12 | 1 sem / 1 cr | 1 | None | No | No |  | Yes |
+| Journalism | N/A |  | 9–12 | 1 sem / 1 cr | 1 | None (rec. A/B in English) | No | No |  | Yes |
+| Linguistics | N/A |  | 10–12 | 1 sem / 1 cr | 1 | English 9 | No | No |  | Yes |
+| Technical Communication | N/A |  | 12 | 1 sem / 1 cr | 1 | 4 high school ELA credits | No | No |  | No |
+| Student Media (Yearbook) | N/A |  | 10–12 | 2 sem / 2 cr | 1 | English 9 \+ teacher approval | No | No |  | No |
+| Library Media | N/A |  | 9–12 | 1 sem / 1 cr | 1 | None | No | No |  | No |
+| Library Media/Career Exploration Internship | N/A |  | 10–12 | 1–2 sem / 1–2 cr | Up to 6 credits | Library Media | No | No |  | No |
+| Principles of Broadcasting | Radio & Television |  | 9–12 | 2 sem / 2 cr | 1 | None | No | No |  | No |
+| Audio and Video Production Essentials | Radio & Television | 130 | 10–12 | 2 sem / 2 cr | 1 | Principles of Broadcasting | No | No |  | No |
+| Mass Media Production | Radio & Television | 130 | 10–12 | 2 sem / 2 cr | 1 | Audio and Video Production Essentials | No | No |  | No |
+| Radio & TV Broadcasting Capstone | Radio & Television | 130 | 10–12 | 2 sem / 2 cr | 1 | Mass Media Production | No | No |  | No |
+| Arts, AV Tech and Communication: Special Topics | N/A |  | 11–12 | 2 sem / 2 cr | 1 | Radio & TV Broadcasting Capstone | No | No |  | No |
+| Student Media (Broadcasting) | N/A |  | 10–12 | 1 sem / 1 cr | 1 | Principles of Broadcasting or Journalism | No | No |  | No |
 
 # 
 
@@ -255,6 +256,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | Sem 1: ENGL 101 (English Composition); Sem 2: ENGL 102 (Composition) |
 | **Dual Credit Eligibility (GPA/test scores)** | Sem 1 (ENGL 101): Junior/Senior with 2.7 or higher unweighted GPA OR Vincennes Accuplacer testing. Sem 2 (ENGL 102): grade of C or better in Sem 1\. |
+| **Indiana College Core** | Yes; Sem 1: Composition; Sem 2: Writing |
 | **FC / State Course Code** | 1124 |
 | **Other Notes / Footnotes** |  |
 | **School Year This Applies To** | 2027–2028 |
@@ -282,6 +284,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | Sem 1: ENGL 101 (English Composition); Sem 2: ENGL 102 (Composition) |
 | **Dual Credit Eligibility (GPA/test scores)** | Sem 1 (ENGL 101): Junior/Senior with 2.7 or higher unweighted GPA OR Vincennes Accuplacer testing. Sem 2 (ENGL 102): grade of C or better in Sem 1\. |
+| **Indiana College Core** | Yes; Sem 1: Composition; Sem 2: Writing |
 | **FC / State Course Code** | 1124 |
 | **Other Notes / Footnotes** |  |
 | **School Year This Applies To** | 2027–2028 |
@@ -309,8 +312,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Composition |
 | **FC / State Course Code** | 1056 |
-| **Other Notes / Footnotes** |  |
+| **Other Notes / Footnotes** | Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
@@ -575,8 +579,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Humanities |
 | **FC / State Course Code** | 1058 |
-| **Other Notes / Footnotes** |  |
+| **Other Notes / Footnotes** | Must earn a 4 or 5 on AP Exam to earn ICC credit. |
 | **School Year This Applies To** | 2027–2028 |
 
 # **Creative Writing**
@@ -627,6 +632,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | COMM 143 (Speech) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.7 or higher unweighted GPA OR Vincennes Accuplacer testing. Sophomores must take Accuplacer. |
+| **Indiana College Core** | Yes; Communication |
 | **FC / State Course Code** | 1124/CCSP |
 | **Other Notes / Footnotes** | Can be used for either the Communications requirement or an Additional English requirement, but not both. |
 | **School Year This Applies To** | 2027–2028 |
@@ -654,6 +660,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | ENGL 202 (Creative Writing) |
 | **Dual Credit Eligibility (GPA/test scores)** | Dual Credit Composition Sem 1 with a C or better OR AP Language score of 3, 4, or 5 |
+| **Indiana College Core** | Yes; Humanities |
 | **FC / State Course Code** | 1124/CCCW |
 | **Other Notes / Footnotes** |  |
 | **School Year This Applies To** | 2027–2028 |
@@ -681,6 +688,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | LITR 221 (Introduction to World Literature II) |
 | **Dual Credit Eligibility (GPA/test scores)** | Dual Credit Composition Sem 1 with a C or better OR AP Language score of 3, 4, or 5 |
+| **Indiana College Core** | Yes; Humanities |
 | **FC / State Course Code** | 1124/CCWL |
 | **Other Notes / Footnotes** |  |
 | **School Year This Applies To** | 2027–2028 |
