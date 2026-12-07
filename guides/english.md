@@ -1,7 +1,7 @@
 # **English Language Arts Department \| Course Overview**
 
 **Department:** English Language Arts     **School Year:** 2027–2028  
-\*\*Department Resources: [This Course Is For You If…](https://docs.google.com/presentation/d/1ck9MsitGQnLYdtPzhLs3ruBkty9gyS00N1V80Z9lzSw/edit?slide=id.g3122599e5be_0_355#slide=id.g3122599e5be_0_355)  
+\*\*Department Resources: [This Course Is For You If…](https://docs.google.com/presentation/d/1cXHSm_4APMN6dK39U5ur5vGS-uYqe-1QHUhIgw7Mm0E/edit?slide=id.g3122599e5be_0_355#slide=id.g3122599e5be_0_355)  
 \*Unless a specific level is named, any level of a prerequisite course (regular or Honors) meets the requirement.
 
 ## **Department Course Overview Table**
