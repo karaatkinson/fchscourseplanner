@@ -1,32 +1,33 @@
 # **Social Studies Department \| Course Overview**
 
 **Department:** Social Studies     **School Year:** 2027–2028  
-\*Unless a specific level is named, any level of a prerequisite course (regular or Honors) meets the requirement.
+\*Unless a specific level is named, any level of a prerequisite course (regular or Honors) meets the requirement.  
+\*\*Department Resources: [Freshman Social Studies Options](https://docs.google.com/document/d/1sI_j56jCakrQcEplsmECyxN0P3lRp3TKAc9I3BdFVoo/edit?tab=t.0) 
 
 ## **Department Course Overview Table**
 
-| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | NCAA |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Geography and History of the World | N/A | N/A | 9 | 2 sem / 2 cr | 1 | None | No | No | Yes |
-| Geography and History of the World – Honors | N/A | N/A | 9 | 2 sem / 2 cr | 1 | None | No | No | Yes |
-| Geography and History of the World \-- Early College | N/A | N/A | 9 | 2 sem / 2 cr | 1 | Accepted into the Early College Cohort | No | No | Yes |
-| World History and Civilization | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | None | No | No | Yes |
-| World History Modern – Advanced Placement | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None | No | Yes | Yes |
-| United States History | N/A | N/A | 11 | 2 sem / 2 cr | 1 | None | No | No | Yes |
-| United States History – Advanced Placement / Dual Credit | N/A | N/A | 11 | 2 sem / 2 cr | 1 | None; Rec.: Honors GHW and/or Honors English | Yes | Yes | Yes |
-| Personal Financial Responsibility \+ Economics | N/A | N/A | 12 | 1 sem / 2 cr | 1 | None | No | No | Yes |
-| Personal Financial Responsibility \+ Economics Dual Credit | N/A | N/A | 12 | 1 sem / 2 cr | 1 | Senior w/ 2.7+ unweighted GPA or qualifying placement scores | Yes | No | Yes |
-| Macroeconomics – Advanced Placement | N/A | N/A | 12 | 1 sem / 1 cr | 1 | None; Recommended: AP U.S. History or AP World History | No | Yes | Yes |
-| United States Government | N/A | N/A | 12 | 1 sem / 1 cr | 1 | None | No | No | Yes |
-| United States Government (We the People) – Dual Credit | N/A | N/A | 12 | 1 sem / 1 cr | 1 | Application; accepted by instructor | Yes | No | Yes |
-| United States Government – Advanced Placement / Dual Credit | N/A | N/A | 12 | 1 sem / 1 cr | 1 | None; Recommended: AP U.S. History | Yes | Yes | Yes |
-| Human Geography – Advanced Placement | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | None; Rec.: Honors GHW or World History | No | Yes | Yes |
-| Psychology | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None | No | No | Yes |
-| Psychology – Advanced Placement | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | None | No | Yes | Yes |
-| Sociology | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None | No | No | Yes |
-| European History – Advanced Placement | N/A | N/A | 11–12 (10 with AP World History) | 2 sem / 2 cr | 1 | None | No | Yes | Yes |
-| Law Education | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | None | No | No | Yes |
-| Indiana Studies | N/A | N/A | 10-12 | 1 sem / 1 cr | 1 | None | No | No | Yes |
+| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | Indiana College Core | NCAA |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| [Geography and History of the World](#bookmark=id.kyidvwu0r0vv) | N/A | N/A | 9 | 2 sem / 2 cr | 1 | None | No | No |  | Yes |
+| [Geography and History of the World – Honors](#bookmark=id.nj4jh2bktaw6) | N/A | N/A | 9 | 2 sem / 2 cr | 1 | None | No | No |  | Yes |
+| [Geography and History of the World \-- Early College](#bookmark=id.938znlkfqzu2) | N/A | N/A | 9 | 2 sem / 2 cr | 1 | Accepted into the Early College Cohort | No | No |  | Yes |
+| [World History and Civilization](#bookmark=id.i1nl1n5hksgj) | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | None | No | No |  | Yes |
+| [World History Modern – Advanced Placement](#bookmark=id.d7gojuvqlii1) | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None | No | Yes | Yes | Yes |
+| [United States History](#bookmark=id.9zwfwsqqy6c8) | N/A | N/A | 11 | 2 sem / 2 cr | 1 | None | No | No |  | Yes |
+| [United States History – Advanced Placement / Dual Credit](#bookmark=id.ol2ddk5o1qis) | N/A | N/A | 11 | 2 sem / 2 cr | 1 | None; Rec.: Honors GHW and/or Honors English | Yes | Yes | Yes | Yes |
+| [Personal Financial Responsibility \+ Economics](#bookmark=id.4xstqcpz4ht2) | N/A | N/A | 12 | 1 sem / 2 cr | 1 | None | No | No |  | Yes |
+| [Personal Financial Responsibility \+ Economics Dual Credit](#bookmark=id.gfgzpaxabx0w) | N/A | N/A | 12 | 1 sem / 2 cr | 1 | Senior w/ 2.7+ unweighted GPA or qualifying placement scores | Yes | No |  | Yes |
+| [Macroeconomics – Advanced Placement](#bookmark=id.fau0sr877x83) | N/A | N/A | 12 | 1 sem / 1 cr | 1 | None; Recommended: AP U.S. History or AP World History | No | Yes | Yes | Yes |
+| [United States Government](#bookmark=id.ckf4y13ttj8i) | N/A | N/A | 12 | 1 sem / 1 cr | 1 | None | No | No |  | Yes |
+| [United States Government (We the People) – Dual Credit](#bookmark=id.lw0itxqxwomr) | N/A | N/A | 12 | 1 sem / 1 cr | 1 | Application; accepted by instructor | Yes | No | Yes | Yes |
+| [United States Government – Advanced Placement / Dual Credit](#bookmark=id.euqu967gu479) | N/A | N/A | 12 | 1 sem / 1 cr | 1 | None; Recommended: AP U.S. History | Yes | Yes | Yes | Yes |
+| [Human Geography – Advanced Placement](#bookmark=id.g7brlyiip5c3) | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | None; Rec.: Honors GHW or World History | No | Yes | Yes | Yes |
+| [Psychology](#bookmark=id.7kc5w877lz9s) | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None | No | No |  | Yes |
+| [Psychology – Advanced Placement](#bookmark=id.ghbuwenkm4ui) | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | None | No | Yes | Yes | Yes |
+| [Sociology](#bookmark=id.ghbuwenkm4ui) | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None | No | No |  | Yes |
+| [European History – Advanced Placement](#bookmark=id.6fjmrv6v0xx5) | N/A | N/A | 11–12 (10 with AP World History) | 2 sem / 2 cr | 1 | None | No | Yes | Yes | Yes |
+| [Law Education](#bookmark=id.z04tqjb1pga3) | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | None | No | No |  | Yes |
+| [Indiana Studies](#bookmark=id.gdi6vswjpm5s) | N/A | N/A | 10-12 | 1 sem / 1 cr | 1 | None | No | No |  | Yes |
 
 # 
 
@@ -164,9 +165,12 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Social Science |
 | **FC / State Course Code** | 1612 |
-| **Other Notes / Footnotes** | Expect 5–7 hours of homework per week. |
+| **Other Notes / Footnotes** | Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. Expect 5–7 hours of homework per week. |
 | **School Year This Applies To** | 2027–2028 |
+
+# 
 
 # **United States History**
 
@@ -218,6 +222,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | HIST 139 & HIST 140 American History I & II (6 credits) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.7+ unweighted GPA, OR Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Social Science |
 | **FC / State Course Code** | 1574 |
 | **Other Notes / Footnotes** | Fulfills the U.S. History requirement. |
 | **School Year This Applies To** | 2027–2028 |
@@ -300,8 +305,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Social Science |
 | **FC / State Course Code** | 1564 |
-| **Other Notes / Footnotes** | Fulfills the Economics requirement. Completion of Algebra II is recommended. Expect 2–3 hours of homework per week. |
+| **Other Notes / Footnotes** | Fulfills the Economics requirement. Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. Completion of Algebra II is recommended. Expect 2–3 hours of homework per week. |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
@@ -356,6 +362,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | POLS 111 American National Government (3 credits) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.7+ unweighted GPA, OR Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Social Science |
 | **FC / State Course Code** | 1574 (1574/CCWP) |
 | **Other Notes / Footnotes** | Fall semester only. Counts toward the required Government credit. Participation in Center for Civic Education competitions is required and takes time outside of class. |
 | **School Year This Applies To** | 2027–2028 |
@@ -382,6 +389,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | POLS 111 American National Government (3 credits) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.7+ unweighted GPA, OR Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Social Science |
 | **FC / State Course Code** | 1574 |
 | **Other Notes / Footnotes** | Fulfills the U.S. Government requirement. |
 | **School Year This Applies To** | 2027–2028 |
@@ -410,8 +418,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Social Science |
 | **FC / State Course Code** | 1572 |
-| **Other Notes / Footnotes** | Expect 4–6 hours of homework per week. |
+| **Other Notes / Footnotes** | Must earn a 4 or 5 on AP Exam to earn ICC credit. Expect 4–6 hours of homework per week. [APHG Prospective Student Info Slideshow](https://docs.google.com/presentation/d/1RUBPYQ0FRRTuvwmzhM3L6ZnP_xsr0nMJ-aGoTt20q00/edit?slide=id.p2#slide=id.p2) |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
@@ -466,8 +475,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Social Science |
 | **FC / State Course Code** | 1558 |
-| **Other Notes / Footnotes** | N/A |
+| **Other Notes / Footnotes** | Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
@@ -522,8 +532,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Social Science |
 | **FC / State Course Code** | 1556 |
-| **Other Notes / Footnotes** | Grade 10 students may enroll if they have completed AP World History. |
+| **Other Notes / Footnotes** | Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. Grade 10 students may enroll if they have completed AP World History. |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
