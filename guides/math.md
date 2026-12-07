@@ -5,28 +5,28 @@
 
 ## **Department Course Overview Table**
 
-| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | NCAA |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Algebra I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None | No | No | Yes |
-| Algebra I Honors | N/A | N/A | 9 | 2 sem / 2 cr | 1 | Teacher recommendation required | No | No | Yes |
-| Geometry | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | Algebra I | No | No | Yes |
-| Geometry Honors | N/A | N/A | 9–10 | 2 sem / 2 cr | 1 | Alg I & Alg II by 8th gr., or Alg I Honors, or Alg I teacher rec. | No | No | Yes |
-| Algebra II | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Geometry | No | No | Yes |
-| Algebra II Honors | N/A | N/A | 10–11 | 2 sem / 2 cr | 1 | Geometry (rec. A/B in Geometry Honors) | No | No | Yes |
-| Precalculus: Algebra | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | Algebra II | No | No | Yes |
-| Precalculus: Trigonometry | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | Precalculus: Algebra | No | No | Yes |
-| Precalculus Dual Credit | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | DC eligibility: Jr/Sr 2.7+ GPA & B- in Alg II, or Accuplacer | Yes | No | Yes |
-| Precalculus Advanced Placement | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Algebra II (rec. A/B in Alg II Honors, or A in Alg II \+ teacher rec.) | No | Yes | Yes |
-| Calculus Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | DC Precalc (C+ both sems), AP Precalc exam 3+, or Accuplacer | Yes | No | Yes |
-| Calculus AB Advanced Placement | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | AP or DC Precalculus (rec. C+ in AP or A in DC) | No | Yes | Yes |
-| Calculus BC Advanced Placement | N/A | N/A | 12 | 2 sem / 2 cr | 1 | Calculus AB Advanced Placement | No | Yes | Yes |
-| Probability and Statistics | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | Algebra II | No | No | Yes |
-| Statistics Advanced Placement | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Algebra II Honors | No | Yes | Yes |
-| Finite Mathematics | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | Algebra II | No | No | Yes |
-| Finite Mathematics Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | DC eligibility: Jr/Sr 2.7+ GPA & B- in Alg II, or Accuplacer | Yes | No | Yes |
-| Quantitative Reasoning | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | Algebra II | No | No | Yes |
-| Quantitative Reasoning Dual Credit | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | DC eligibility: Jr/Sr 2.7+ GPA & B- in Alg II, or Accuplacer | Yes | No | Yes |
-| Business Math | N/A | 0 | 11–12 | 1–2 sem / 1–2 cr | 1 | Algebra I and counselor approval | No | No | No |
+| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | Indiana College Core | NCAA |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| Algebra I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None | No | No |  | Yes |
+| Algebra I Honors | N/A | N/A | 9 | 2 sem / 2 cr | 1 | Teacher recommendation required | No | No |  | Yes |
+| Geometry | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | Algebra I | No | No |  | Yes |
+| Geometry Honors | N/A | N/A | 9–10 | 2 sem / 2 cr | 1 | Alg I & Alg II by 8th gr., or Alg I Honors, or Alg I teacher rec. | No | No |  | Yes |
+| Algebra II | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Geometry | No | No |  | Yes |
+| Algebra II Honors | N/A | N/A | 10–11 | 2 sem / 2 cr | 1 | Geometry (rec. A/B in Geometry Honors) | No | No |  | Yes |
+| Precalculus: Algebra | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | Algebra II | No | No |  | Yes |
+| Precalculus: Trigonometry | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | Precalculus: Algebra | No | No |  | Yes |
+| Precalculus Dual Credit | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | DC eligibility: Jr/Sr 2.7+ GPA & B- in Alg II, or Accuplacer | Yes | No | Yes | Yes |
+| Precalculus Advanced Placement | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Algebra II (rec. A/B in Alg II Honors, or A in Alg II \+ teacher rec.) | No | Yes | Yes | Yes |
+| Calculus Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | DC Precalc (C+ both sems), AP Precalc exam 3+, or Accuplacer | Yes | No | Yes | Yes |
+| Calculus AB Advanced Placement | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | AP or DC Precalculus (rec. C+ in AP or A in DC) | No | Yes | Yes | Yes |
+| Calculus BC Advanced Placement | N/A | N/A | 12 | 2 sem / 2 cr | 1 | Calculus AB Advanced Placement | No | Yes |  | Yes |
+| Probability and Statistics | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | Algebra II | No | No |  | Yes |
+| Statistics Advanced Placement | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Algebra II Honors | No | Yes | Yes | Yes |
+| Finite Mathematics | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | Algebra II | No | No |  | Yes |
+| Finite Mathematics Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | DC eligibility: Jr/Sr 2.7+ GPA & B- in Alg II, or Accuplacer | Yes | No | Yes | Yes |
+| Quantitative Reasoning | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | Algebra II | No | No |  | Yes |
+| Quantitative Reasoning Dual Credit | N/A | N/A | 11–12 | 1 sem / 1 cr | 1 | DC eligibility: Jr/Sr 2.7+ GPA & B- in Alg II, or Accuplacer | Yes | No | Yes | Yes |
+| Business Math | N/A | 0 | 11–12 | 1–2 sem / 1–2 cr | 1 | Algebra I and counselor approval | No | No |  | No |
 
 # 
 
@@ -272,6 +272,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | Sem 1: MATH 102 (College Algebra); Sem 2: MATH 104 (Trigonometry) |
 | **Dual Credit Eligibility (GPA/test scores)** | Sem 1 (MATH 102): Junior/Senior with 2.7+ unweighted GPA AND B- or better in both semesters of Algebra II, OR Vincennes Accuplacer testing. Sem 2 (MATH 104): MATH 102 with a C or better OR Vincennes Accuplacer testing. |
+| **Indiana College Core** | Yes; Mathematics |
 | **FC / State Course Code** | 2544 |
 | **Other Notes / Footnotes** | Sophomores must pass Accuplacer to take Precalculus Dual Credit. Must earn at least a C both semesters to receive 6 college credit hours. No test retakes or reference sheets. Graphing calculator required (TI-84 recommended). |
 | **School Year This Applies To** | 2027–2028 |
@@ -300,8 +301,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Mathematics |
 | **FC / State Course Code** | 2563 |
-| **Other Notes / Footnotes** | No test retakes or reference sheets. Graphing calculator required (TI-84 recommended). |
+| **Other Notes / Footnotes** | No test retakes or reference sheets. Graphing calculator required (TI-84 recommended). Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
@@ -328,6 +330,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | MATH 118 (Calculus with Analytic Geometry I) |
 | **Dual Credit Eligibility (GPA/test scores)** | Dual Credit Precalculus with a C or better both semesters, OR AP Precalculus exam score of 3, 4, or 5, OR Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Mathematics |
 | **FC / State Course Code** | 2544 |
 | **Other Notes / Footnotes** | Must earn at least a C to receive 5 college credit hours. Not recommended as a path into Calculus BC. No test retakes or reference sheets. Graphing calculator required (TI-84 recommended). |
 | **School Year This Applies To** | 2027–2028 |
@@ -356,8 +359,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Mathematics |
 | **FC / State Course Code** | 2562 |
-| **Other Notes / Footnotes** | No test retakes or reference sheets. Graphing calculator required (TI-84 recommended) |
+| **Other Notes / Footnotes** | No test retakes or reference sheets. Graphing calculator required (TI-84 recommended). Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
@@ -440,8 +444,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Mathematics |
 | **FC / State Course Code** | 2570 |
-| **Other Notes / Footnotes** | No test retakes or reference sheets. Graphing calculator required (TI-84 recommended). |
+| **Other Notes / Footnotes** | No test retakes or reference sheets. Graphing calculator required (TI-84 recommended). Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
@@ -496,6 +501,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | MATH 111 (Finite Math) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.7+ unweighted GPA AND B- or better in both semesters of Algebra II, OR Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Mathematics |
 | **FC / State Course Code** | 2530 |
 | **Other Notes / Footnotes** | Must earn at least a C to receive 3 college credit hours. No test retakes or reference sheets.  |
 | **School Year This Applies To** | 2027–2028 |
@@ -552,6 +558,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | MATH 103 (Quantitative Reasoning) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.7+ unweighted GPA AND B- or better in both semesters of Algebra II, OR Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Mathematics |
 | **FC / State Course Code** | 2550/CC |
 | **Other Notes / Footnotes** | Must earn at least a C to receive 3 college credit hours. Follows the Vincennes syllabus. No test retakes or reference sheets.  |
 | **School Year This Applies To** | 2027–2028 |
