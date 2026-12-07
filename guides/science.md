@@ -5,27 +5,27 @@
 
 ## **Department Course Overview Table**
 
-| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | NCAA |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Principles of Biomedical Sciences | Biomedical Sciences and Technology | N/A | 9–12 | 2 sem / 2 cr | 1 | Biology I (or concurrent) | No | No |  |
-| Biology I | N/A | N/A | 9 | 2 sem / 2 cr | 1 | None | No | No | Yes |
-| Biology I – Honors | N/A | N/A | 9 | 2 sem / 2 cr | 1 | None; Rec.: A/B in 8th grade science | No | No | Yes |
-| Chemistry I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I and Algebra I | No | No | Yes |
-| Chemistry I – Honors | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I and Algebra I; Recommended: Biology I Honors | No | No | Yes |
-| Chemistry I – Early College | N/A | N/A | 10 | 2 sem / 2 cr | 1 | Biology I and Algebra I; Early College Cohort | No | No | Yes |
-| Integrated Chemistry – Physics | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Algebra I | No | No | Yes |
-| Physics I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I; Recommended: Chemistry | No | No | Yes |
-| Physics I – Advanced Placement / Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Algebra II | Yes | Yes | Yes |
-| Anatomy & Physiology | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I | No | No | Yes |
-| Earth & Space Science | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I | No | No | Yes |
-| Plant & Animal Biology – Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Biology I; Recommended: ICP or Chemistry | Yes | No | Yes |
-| Biology II / Zoology | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I | No | No | Yes |
-| Biology of Happiness and Bioethics | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Biology I | No | No | Yes |
-| Biology – Advanced Placement / Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Biology I and Chemistry I | Yes | Yes | Yes |
-| Chemistry – Advanced Placement / Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Chemistry I and Algebra II (rec.: Honors) | Yes | Yes | Yes |
-| Forensic Science | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | None; Recommended: Chemistry or ICP | No | No | Yes |
-| Environmental Science – Advanced Placement | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Biology I and Chemistry I | No | Yes | Yes |
-| Physics II – Advanced Placement / Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Physics I (AP or regular); Precalculus (concurrent OK) | Yes | Yes | Yes |
+| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | Indiana College Core | NCAA |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| Principles of Biomedical Sciences | Biomedical Sciences and Technology | N/A | 9–12 | 2 sem / 2 cr | 1 | Biology I (or concurrent) | No | No |  |  |
+| Biology I | N/A | N/A | 9 | 2 sem / 2 cr | 1 | None | No | No |  | Yes |
+| Biology I – Honors | N/A | N/A | 9 | 2 sem / 2 cr | 1 | None; Rec.: A/B in 8th grade science | No | No |  | Yes |
+| Chemistry I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I and Algebra I | No | No |  | Yes |
+| Chemistry I – Honors | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I and Algebra I; Recommended: Biology I Honors | No | No |  | Yes |
+| Chemistry I – Early College | N/A | N/A | 10 | 2 sem / 2 cr | 1 | Biology I and Algebra I; Early College Cohort | No | No |  | Yes |
+| Integrated Chemistry – Physics | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Algebra I | No | No |  | Yes |
+| Physics I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I; Recommended: Chemistry | No | No |  | Yes |
+| Physics I – Advanced Placement / Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Algebra II | Yes | Yes | Yes | Yes |
+| Anatomy & Physiology | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I | No | No |  | Yes |
+| Earth & Space Science | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I | No | No |  | Yes |
+| Plant & Animal Biology – Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Biology I; Recommended: ICP or Chemistry | Yes | No | Yes | Yes |
+| Biology II / Zoology | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Biology I | No | No |  | Yes |
+| Biology of Happiness and Bioethics | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Biology I | No | No |  | Yes |
+| Biology – Advanced Placement / Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Biology I and Chemistry I | Yes | Yes | Yes | Yes |
+| Chemistry – Advanced Placement / Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Chemistry I and Algebra II (rec.: Honors) | Yes | Yes | Yes | Yes |
+| Forensic Science | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | None; Recommended: Chemistry or ICP | No | No |  | Yes |
+| Environmental Science – Advanced Placement | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Biology I and Chemistry I | No | Yes | Yes | Yes |
+| Physics II – Advanced Placement / Dual Credit | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Physics I (AP or regular); Precalculus (concurrent OK) | Yes | Yes |  | Yes |
 
 # 
 
@@ -273,6 +273,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | PHYS 215/215L General Physics I (5 credits) |
 | **Dual Credit Eligibility (GPA/test scores)** | DC Precalculus Sem 1 with a C or better, or AP Precalculus |
+| **Indiana College Core** | Yes; Lab Science |
 | **FC / State Course Code** | 3090 |
 | **Other Notes / Footnotes** | Please consult with your current science teacher for best science course placement. |
 | **School Year This Applies To** | 2027–2028 |
@@ -357,6 +358,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | BIOL 101/101L Plant and Animal Biology |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.7+ unweighted GPA AND B- or better in HS Algebra II (2nd semester), or Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Lab Science |
 | **FC / State Course Code** | 3090 |
 | **Other Notes / Footnotes** | Hands-on labs and dissection are a major part of the course. |
 | **School Year This Applies To** | 2027–2028 |
@@ -441,6 +443,7 @@
 | **Partnering University** | Ivy Tech  |
 | **College Course Code(s) & Title(s)** | BIOL 105 Biology I – Molecular and Cellular Processes (5 credits) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.6+ GPA, or Ivy Tech Knowledge Assessment testing |
+| **Indiana College Core** | Yes; Lab Science |
 | **FC / State Course Code** | 3090 |
 | **Other Notes / Footnotes** | Summer work may be assigned. Students must meet Ivy Tech prerequisites to earn dual credit. |
 | **School Year This Applies To** | 2027–2028 |
@@ -469,6 +472,7 @@
 | **Partnering University** | Ivy Tech  |
 | **College Course Code(s) & Title(s)** | CHEM 125 General Chemistry I (5 credits) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.6+ GPA AND Ivy Tech Knowledge Assessment testing, OR C or better in Dual Credit Precalculus, or 3 or better in AP Precalculus |
+| **Indiana College Core** | Yes; Lab Science |
 | **FC / State Course Code** | 3090 |
 | **Other Notes / Footnotes** | Students must meet Ivy Tech prerequisites to earn dual credit. |
 | **School Year This Applies To** | 2027–2028 |
@@ -523,8 +527,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Lab Science |
 | **FC / State Course Code** | 3012 |
-| **Other Notes / Footnotes** | Lab and field experiences are required. |
+| **Other Notes / Footnotes** | Lab and field experiences are required. Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
