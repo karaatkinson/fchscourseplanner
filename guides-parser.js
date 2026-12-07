@@ -43,6 +43,11 @@
   function stripLinks(s, links) {
     return s.replace(/\[([^\]]*)\]\((https?:[^)\s]+)\)/g, function (_, t, u) { links.push({ text: t, url: u }); return t; });
   }
+  // like clean(), but keeps [text](url) links so they can be shown as hyperlinks
+  function cleanKeepLinks(s) {
+    s = unescapeMd((s || '').trim());
+    return s.replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  }
   function clean(s, links) {
     s = (s || '').trim();
     s = stripLinks(s, links || []);
@@ -92,7 +97,7 @@
   function parseGuide(md, fileName) {
     var lines = md.replace(/\r/g, '').split('\n');
     var issues = [];
-    var dept = { name: null, school_year: null, notes: [], file: fileName };
+    var dept = { name: null, school_year: null, notes: [], resources: [], file: fileName };
     var courses = [];
 
     // header + preamble (everything above the first table)
@@ -101,8 +106,15 @@
       if (/^\|/.test(ln)) break;
       var h = /^#\s+\*\*(.+?)\s*\\?\|\s*Course Overview\*\*/.exec(ln) || /^#\s+\*\*(.+?)\s*\\\|\s*Course Overview/.exec(ln);
       var dm = /\*\*Department:\*\*\s*(.+?)\s{2,}\*\*School Year:\*\*\s*(\S+)/.exec(ln);
+      var rm = /^\s*(?:\\?\*)*\s*Department Resources?\s*:\s*(.+)$/i.exec(ln.replace(/\*\*/g, ''));
       if (dm) { dept.name = clean(dm[1]); dept.school_year = clean(dm[2]); }
-      else if (/^\s*\\?\*Unless/.test(ln) || /^\s*\\?\*/.test(ln) && !/^\s*\*\*/.test(ln)) dept.notes.push(clean(ln.replace(/^\s*\\?\*/, '')));
+      else if (rm) {
+        // "Department Resources: [Name](https://...)": shown with links on the department page only (not in course trays)
+        var rtxt = cleanKeepLinks(rm[1]);
+        dept.resources.push(rtxt);
+        if (!/\]\(https?:|https?:\/\//i.test(rtxt)) issues.push('Department Resources line has no link: ' + rtxt);
+      }
+      else if (/^\s*\\?\*Unless/.test(ln) || /^\s*\\?\*/.test(ln) && !/^\s*\*\*/.test(ln)) dept.notes.push(cleanKeepLinks(ln.replace(/^\s*(?:\\?\*)+/, '')));
     }
 
     // course detail tables: first row is "| Course Title | <title> |"

@@ -356,6 +356,7 @@ var LEVEL_WORDS = /\b(honors|early college|dual credit|advanced placement|ap|dc)
       c._links = r.links || [];
       c._rec = r;                       // the guide row text, exactly as read (used by the catalog trays)
       c._deptNotes = f.dept.notes || [];
+      c._deptResources = f.dept.resources || [];
       c._deptSlug = f.prefix;
       c._review = review;
       if (review.length) report.needs_review.push({ id: id, title: r.title, why: review });

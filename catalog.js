@@ -155,8 +155,16 @@ function gPlain(text, opts) {
   if (!opts.linkCourses) return gEsc(text);
   return tokenizeCourses(text).map(t => (t.id && t.id !== opts.selfId) ? courseLink(t.id, t.text) : gEsc(t.text)).join('');
 }
+let richLinks = []; // links of the course being shown ([text](url) in the guide), set in openDetail
 function renderRich(text, opts) {
   opts = opts || {};
+  text = String(text == null ? '' : text);
+  (richLinks || []).forEach(l => {
+    if (!l || !l.text || !l.url) return;
+    const i = text.indexOf(l.text);
+    if (i === -1 || text.slice(Math.max(0, i - 1), i) === '[') return;
+    text = text.slice(0, i) + '[' + l.text + '](' + l.url + ')' + text.slice(i + l.text.length);
+  });
   let out = '', last = 0, m;
   const linkRe = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<>()]+)/g;
   while ((m = linkRe.exec(text)) !== null) {
@@ -453,7 +461,9 @@ function renderCatalog() {
     if (!list.length && st.dept === 'all') return;
     html += `<section class="dept-section"><h2 class="dept-heading">${gEsc(d.name)}</h2>`;
     const notes = (all[0] && all[0]._deptNotes) || [];
-    if (notes.length && list.length) html += '<div class="dept-note">' + notes.map(n => `<p>${gEsc(n)}</p>`).join('') + '</div>';
+    const resources = (all[0] && all[0]._deptResources) || [];
+    if (notes.length && list.length) html += '<div class="dept-note">' + notes.map(n => `<p>${renderRich(n)}</p>`).join('') + '</div>';
+    if (resources.length && list.length) html += '<div class="dept-note dept-resources">' + resources.map(n => `<p><strong>Department Resources:</strong> ${renderRich(n)}</p>`).join('') + '</div>';
     if (d.failed && !all.length) html += '<p class="empty-state">This department’s guide has not been added yet.</p>';
     else if (!list.length) html += `<p class="empty-state">No ${gEsc(d.name)} courses match your search and filters.</p>`;
     else html += list.map(courseRowHTML).join('');
@@ -520,6 +530,7 @@ function openDetail(id, fromHash) {
   if (!c) return;
   const r = c._rec || {}, link = { linkCourses: true, selfId: c.id };
   currentDetailId = id;
+  richLinks = c._links || [];
   let html = `<h2 id="detailTitle">${gEsc(c.title)}</h2>`;
   const code = gShortCode(r.state_code_raw);
   html += `<div class="detail-code">${gEsc(c._dept)}${code ? ' · ' + gEsc(code) : ''}</div>`;
@@ -528,7 +539,7 @@ function openDetail(id, fromHash) {
   if (gHas(r.description)) html += `<h3>Description</h3><p>${renderRich(r.description)}</p>`;
   html += gBlock('At a Glance', gRow('Grade Level(s)', r.grades_raw) + gRow('Length & Credits', r.length_credits_raw) + maxTimesRow(c) + gPathwayRows(c, link));
   let prereq = gRow('Prerequisite(s)', r.prereq_raw, { rich: link }) + gRow('Co-requisite(s)', r.coreq_raw, { hideEmpty: true, rich: link }) + (gYes(r.approval_raw) ? gRow('Application / Audition / Approval Required', r.approval_raw, { rich: {} }) : '');
-  if (c._deptNotes.length && gHas(r.prereq_raw)) prereq += c._deptNotes.map(n => `<p><em>${gEsc(n)}</em></p>`).join('');
+  if (c._deptNotes.length && gHas(r.prereq_raw)) prereq += c._deptNotes.map(n => `<p><em>${renderRich(n)}</em></p>`).join('');
   html += gBlock('Prerequisites & Requirements', prereq);
   if (c._nlps && c._nlps.length) c._nlps.forEach(pw => { html += nlpsBlock(c, pw); });
   else (c._pws || []).forEach(pw => { if (pw.members.length > 1) html += guidePathwayBlock(c, pw); });
@@ -545,6 +556,7 @@ function openDetail(id, fromHash) {
   html += `<p class="detail-source">From the ${gEsc(c._dept)} ${gEsc((typeof guideStatus !== 'undefined' && guideStatus.schoolYear) || '')} Course Description Guide. Course offerings can change; confirm details with your school counselor.</p>`;
 
   const content = document.getElementById('detailContent');
+  richLinks = [];
   content.innerHTML = html;
   content.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDetail(a.dataset.goto); }));
   content.querySelectorAll('[data-pathway]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); closeDetail(); showPathway(a.dataset.pathway); }));
