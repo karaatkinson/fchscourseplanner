@@ -5,45 +5,45 @@
 
 ## **Department Course Overview Table**
 
-| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | NCAA |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Beginning Band: Concert Band | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Previous band experience required | No | No | No |
-| Intermediate Band: Symphonic Band | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Previous band experience required | No | No | No |
-| Intermediate Band: Wind Symphony | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Advanced Band: Wind Ensemble | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Instrumental Ensemble: Intermediate Percussion | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Previous band experience required | No | No | No |
-| Instrumental Ensemble: Advanced Percussion | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Jazz Ensemble: Jazz 2 | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition \+ enrolled in a band class | No | No | No |
-| Jazz Ensemble: Jazz 1 | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition \+ enrolled in a band class | No | No | No |
-| Dance Choreography: Color Guard Class | N/A | N/A | 9–12 | 1–2 sem / 1–2 cr | 8 times | Color Guard participation required | No | No | No |
-| Beginning Chorus: Descants (Treble Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | None | No | No | No |
-| Beginning Chorus: Vocal Majority (Tenor/Bass Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | None | No | No | No |
-| Beginning Chorus: Flight (Treble Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Intermediate Chorus: Harmonia (Treble Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Intermediate Chorus: Encores (Mixed Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Advanced Chorus: Ambassadors (Tenor/Bass Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Advanced Chorus: High Voltage (Treble Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Advanced Chorus: FC Singers (Mixed Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Advanced Chorus: Accents (Treble Voices) | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 times | Audition | No | No | No |
-| Advanced Chorus: Chamber Choir (Mixed Voices) | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 times | Audition | No | No | No |
-| Beginning Orchestra: Cadet | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Previous orchestra experience | No | No | No |
-| Beginning Orchestra: Academy | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 times | Audition or Cadet Orchestra | No | No | No |
-| Intermediate Orchestra: Symphony | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Advanced Orchestra:  Camerata | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No | No |
-| Instrumental Ensemble: Alternative String Orchestra | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 times | Audition \+ additional orchestra class | No | No | No |
-| Theatre Arts | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | None | No | No | No |
-| Technical Theatre | N/A | N/A | 9–12 | 1–2 sem / 1 cr per sem | 2 | None | No | No | No |
-| Advanced Technical Theatre | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 | Technical Theatre | No | No | No |
-| Advanced Acting | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts | No | No | No |
-| Special Topics: Directing | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts | No | No | No |
-| Special Topics: Playwriting | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts | No | No | No |
-| Special Topics: Group Voice Class | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts \+ a choir class | No | No | No |
-| Musical Theatre | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts \+ a choir class | No | No | No |
-| Theatre Production | N/A | N/A | 11–12 | 2 sem / 2 cr | 2 | Theatre Arts or Technical Theatre (rec.: 2 more theatre courses) | No | No | No |
-| Theatre Appreciation Dual Credit | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 time | None; Recommended: Theatre Arts | Yes | No | No |
-| Music Theory and Composition | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 time | None | No | No | No |
-| Music Theory and Composition Advanced Placement | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 time | None; Recommended: Music Theory and Composition | No | Yes | No |
-| Music Appreciation Dual Credit | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 time | None | Yes | No | No |
+| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | Indiana College Core | NCAA |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| Beginning Band: Concert Band | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Previous band experience required | No | No |  | No |
+| Intermediate Band: Symphonic Band | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Previous band experience required | No | No |  | No |
+| Intermediate Band: Wind Symphony | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Advanced Band: Wind Ensemble | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Instrumental Ensemble: Intermediate Percussion | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Previous band experience required | No | No |  | No |
+| Instrumental Ensemble: Advanced Percussion | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Jazz Ensemble: Jazz 2 | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition \+ enrolled in a band class | No | No |  | No |
+| Jazz Ensemble: Jazz 1 | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition \+ enrolled in a band class | No | No |  | No |
+| Dance Choreography: Color Guard Class | N/A | N/A | 9–12 | 1–2 sem / 1–2 cr | 8 times | Color Guard participation required | No | No |  | No |
+| Beginning Chorus: Descants (Treble Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | None | No | No |  | No |
+| Beginning Chorus: Vocal Majority (Tenor/Bass Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | None | No | No |  | No |
+| Beginning Chorus: Flight (Treble Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Intermediate Chorus: Harmonia (Treble Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Intermediate Chorus: Encores (Mixed Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Advanced Chorus: Ambassadors (Tenor/Bass Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Advanced Chorus: High Voltage (Treble Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Advanced Chorus: FC Singers (Mixed Voices) | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Advanced Chorus: Accents (Treble Voices) | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 times | Audition | No | No |  | No |
+| Advanced Chorus: Chamber Choir (Mixed Voices) | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 times | Audition | No | No |  | No |
+| Beginning Orchestra: Cadet | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Previous orchestra experience | No | No |  | No |
+| Beginning Orchestra: Academy | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 times | Audition or Cadet Orchestra | No | No |  | No |
+| Intermediate Orchestra: Symphony | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Advanced Orchestra:  Camerata | N/A | N/A | 9–12 | 2 sem / 2 cr | 4 times | Audition | No | No |  | No |
+| Instrumental Ensemble: Alternative String Orchestra | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 times | Audition \+ additional orchestra class | No | No |  | No |
+| Theatre Arts | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | None | No | No |  | No |
+| Technical Theatre | N/A | N/A | 9–12 | 1–2 sem / 1 cr per sem | 2 | None | No | No |  | No |
+| Advanced Technical Theatre | N/A | N/A | 10–12 | 2 sem / 2 cr | 3 | Technical Theatre | No | No |  | No |
+| Advanced Acting | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts | No | No |  | No |
+| Special Topics: Directing | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts | No | No |  | No |
+| Special Topics: Playwriting | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts | No | No |  | No |
+| Special Topics: Group Voice Class | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts \+ a choir class | No | No |  | No |
+| Musical Theatre | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None; Recommended: Theatre Arts \+ a choir class | No | No |  | No |
+| Theatre Production | N/A | N/A | 11–12 | 2 sem / 2 cr | 2 | Theatre Arts or Technical Theatre (rec.: 2 more theatre courses) | No | No |  | No |
+| Theatre Appreciation Dual Credit | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 time | None; Recommended: Theatre Arts | Yes | No | Yes | No |
+| Music Theory and Composition | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 time | None | No | No |  | No |
+| Music Theory and Composition Advanced Placement | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 time | None; Recommended: Music Theory and Composition | No | Yes |  | No |
+| Music Appreciation Dual Credit | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 time | None | Yes | No | Yes | No |
 
 # 
 
@@ -987,6 +987,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | THEA 100 Theater Appreciation (3 credits) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior or Senior with 2.7+ unweighted GPA, OR Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Humanities |
 | **FC / State Course Code** | 4260 |
 | **Other Notes / Footnotes** | Dual credit is available to juniors and seniors who meet the eligibility requirements. |
 | **School Year This Applies To** | 2027–2028 |
@@ -1071,6 +1072,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | MUSI 218 Music Appreciation (3 credits) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior or Senior with 2.7+ unweighted GPA, OR Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Humanities |
 | **FC / State Course Code** | 4260 |
 | **Other Notes / Footnotes** | Dual credit is available to juniors and seniors who meet the eligibility requirements. |
 | **School Year This Applies To** | 2027–2028 |
