@@ -31,6 +31,7 @@
     [/^partnering university/, 'partner_raw'],
     [/^college course code/, 'college_courses_raw'],
     [/^dual credit eligibility/, 'dc_eligibility_raw'],
+    [/^indiana college core/, 'icc_raw'],
     [/^fc \/ state course code|^state course code/, 'state_code_raw'],
     [/^other notes/, 'notes_raw'],
     [/^school year/, 'school_year']

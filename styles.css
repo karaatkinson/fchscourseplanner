@@ -1219,3 +1219,32 @@ body.printing #printDoc { display: block !important; }
 .masthead-home { display: inline-flex; flex-shrink: 0; border-radius: 6px; }
 .masthead-home:hover { opacity: 0.85; }
 .masthead-home:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---- Favorites (heart) ---- */
+.course-row .fav-btn { align-self: start; background: none; border: 0; padding: 0 2px; font-size: 1.35rem; line-height: 1; cursor: pointer; color: var(--ink-dim); border-radius: 4px; }
+.course-row .fav-btn:hover { color: #C9453E; }
+.course-row .fav-btn.on { color: #C9453E; }
+.fav-btn:focus-visible, .fav-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+#catalog .course-row { grid-template-columns: 1fr auto auto; }
+.fav-toggle-row { margin: 6px 0 10px; }
+.fav-toggle { background: var(--white); border: 1.5px solid var(--line); color: var(--ink); font-family: var(--font); font-weight: 600; font-size: 0.84rem; padding: 7px 12px; border-radius: 4px; cursor: pointer; }
+.fav-toggle:hover { border-color: #C9453E; color: #C9453E; }
+.fav-toggle.on { border-color: #C9453E; color: #C9453E; background: #FDF1F0; }
+.fav-filter-btn { white-space: nowrap; }
+.fav-filter-btn.active { background: #C9453E; border-color: #C9453E; color: var(--white); }
+
+/* ---- Prerequisite pop-up ---- */
+.prereq-card { max-width: 560px; text-align: left; }
+.prereq-card h2 { text-align: center; margin-bottom: 8px; }
+.prereq-list { margin: 6px 0 14px; padding-left: 22px; }
+.prereq-list li { margin: 4px 0; }
+.prereq-list select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 4px; max-width: 100%; }
+.prereq-options .setup-option { text-align: left; display: block; }
+.prereq-options .setup-option span { display: block; font-weight: 400; font-size: 0.82rem; color: var(--ink-dim); margin-top: 3px; }
+.prereq-options .prereq-cancel { text-align: center; color: var(--ink-dim); }
+.schedule-row-note { color: var(--ink-dim); font-size: 0.78rem; margin: 4px 0 0; }
+.progress-note { background: var(--blue-pale); border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 4px; padding: 10px 14px; font-size: 0.86rem; margin: 0 0 14px; }
+@media (max-width: 780px) {
+  #catalog .course-row { grid-template-columns: 1fr auto; }
+  #catalog .course-row .badges { grid-column: 1 / -1; grid-row: 2; }
+}

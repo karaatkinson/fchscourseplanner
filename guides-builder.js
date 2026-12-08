@@ -229,6 +229,19 @@ var LEVEL_WORDS = /\b(honors|early college|dual credit|advanced placement|ap|dc)
     return isNaN(n) || n === 0 ? (n === 0 ? 0 : null) : n;
   }
 
+  // Reads the guide's "Indiana College Core" row: "Yes; Composition", "Yes; Sem 1: Composition; Sem 2: Writing", blank or "No".
+  var ICC_LABELS = { 'composition': 'composition', 'writing': 'writing', 'communication': 'communication', 'mathematics': 'mathematics', 'lab science': 'lab_science', 'social science': 'social_science', 'humanities': 'humanities' };
+  function parseIccIndicator(raw) {
+    var t = (raw || '').trim();
+    if (!t || /^(no|n\/a)\b/i.test(t)) return null;
+    var cats = [];
+    t.replace(/^yes\s*;?\s*/i, '').split(/;/).forEach(function (seg) {
+      var label = seg.replace(/^\s*sem(ester)?\s*\d\s*:\s*/i, '').trim().toLowerCase();
+      if (label) cats.push(ICC_LABELS[label] || '?' + label);
+    });
+    return cats;
+  }
+
   /**
    * parsed: [{prefix, department:{name,school_year,notes}, courses:[...], issues:[...]}]
    * returns {courses:[...], report:{...}}
@@ -237,7 +250,7 @@ var LEVEL_WORDS = /\b(honors|early college|dual credit|advanced placement|ap|dc)
     var rules = ctx.rules || {}, base = ctx.base, cov = ctx.cov || { credentials: {} };
     var codeMap = codeLookup(base);
     Object.keys(rules.extra_code_requirements || {}).forEach(function (code) { rules.extra_code_requirements[code].forEach(function (r) { (codeMap[code] = codeMap[code] || []); if (codeMap[code].indexOf(r) < 0) codeMap[code].push(r); }); });
-    var report = { unreadable: [], needs_review: [], code_notes: [], prereq_text_only: [], prereq_partial: [], prereq_override_stale: [], parse_issues: [], no_icc: [], cov_missing: [], duplicate_ids: [] };
+    var report = { unreadable: [], needs_review: [], code_notes: [], prereq_text_only: [], prereq_partial: [], prereq_override_stale: [], parse_issues: [], no_icc: [], icc_guide_mismatch: [], cov_missing: [], duplicate_ids: [] };
     var flat = [], deptHasLevelNote = {};
     parsed.forEach(function (d) {
       deptHasLevelNote[d.prefix] = (d.department.notes || []).some(function (n) { return /any level of a prerequisite course/i.test(n); });
@@ -343,6 +356,15 @@ var LEVEL_WORDS = /\b(honors|early college|dual credit|advanced placement|ap|dc)
         if (cr.icc_source && cr.icc_source !== (r.college_courses_raw || '')) review.push('College course listing in the guide changed since the Indiana College Core placement was reviewed. Re-check placement.');
         c.icc = cr.icc;
       } else if (r.dual_credit || /advanced placement/i.test(r.title)) report.no_icc.push(r.title);
+
+      // Cross-check the guide's own Indiana College Core indicator against the site's placement (credits stay in rules.json)
+      if (r.icc_raw !== undefined) {
+        var guideCats = parseIccIndicator(r.icc_raw);
+        var siteCats = c.icc ? (c.icc.parts ? c.icc.parts.map(function (x) { return x.category; }) : [c.icc.category]) : null;
+        if (guideCats && !siteCats) report.icc_guide_mismatch.push(r.title + ': the guide says Indiana College Core (' + r.icc_raw + ') but the site has no placement');
+        else if (!guideCats && siteCats) report.icc_guide_mismatch.push(r.title + ': the site has an Indiana College Core placement but the guide does not list one');
+        else if (guideCats && siteCats && guideCats.join('|') !== siteCats.join('|')) report.icc_guide_mismatch.push(r.title + ': guide says ' + r.icc_raw + ', site has ' + siteCats.join(' + '));
+      }
 
       // notes shown to students (guide wording, unchanged)
       var notes = [];

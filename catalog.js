@@ -82,7 +82,7 @@ function initCatalog(deptList, nlpsConfig) {
     if (typeof readOnlyPayload !== 'undefined' && readOnlyPayload) return; // normal link to ./
     e.preventDefault();
     closeDetail();
-    st.dept = 'all'; st.pathway = null; st.grade = null; st.flags = {}; st.search = '';
+    st.dept = 'all'; st.pathway = null; st.grade = null; st.flags = {}; st.search = ''; st.favOnly = false;
     filters = { duration: 'all', repeatable: false, diplomaReq: 'all', iccCat: 'all', sealTag: 'all' };
     document.getElementById('searchInput').value = '';
     const tab = document.querySelector('.view-tab[data-view="catalog"]');
@@ -90,6 +90,9 @@ function initCatalog(deptList, nlpsConfig) {
     writeHash(); renderFilterBar(); refreshCatalogView();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+  const favBtn = document.getElementById('favFilterBtn');
+  if (favBtn) favBtn.addEventListener('click', () => { catalogState.favOnly = !catalogState.favOnly; syncFavButton(); refreshCatalogView(); });
+  syncFavButton();
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('detailPanel').classList.contains('open')) closeDetail(); });
   document.getElementById('searchInput').addEventListener('input', e => {
     st.search = e.target.value.trim();
@@ -322,6 +325,7 @@ function courseMatchesFilters(c, ignoreDept) {
   const st = catalogState;
   if (!ignoreDept && st.dept !== 'all' && c._deptSlugName !== st.dept) return false;
   if (st.grade && c.grades && c.grades.indexOf(st.grade) === -1) return false;
+  if (st.favOnly && !isFavorite(c.id)) return false;
   for (const f of activeFlagFilters()) if (!f.test(c)) return false;
   if (st.search) { const words = st.search.toLowerCase().split(/\s+/).filter(Boolean); for (const w of words) if (c._searchText.indexOf(w) === -1) return false; }
   // planner-only
@@ -329,7 +333,7 @@ function courseMatchesFilters(c, ignoreDept) {
   if (filters.duration === '2' && !isFullYear(c)) return false;
   if (filters.repeatable && !c.repeatable) return false;
   if (filters.diplomaReq !== 'all' && !(c.diploma_requirement_id === filters.diplomaReq || c.diploma_requirement_id_fallback === filters.diplomaReq || (c.diploma_requirement_id_options || []).includes(filters.diplomaReq) || (c.credit_split || []).some(p => p.requirement === filters.diplomaReq))) return false;
-  if (filters.iccCat !== 'all' && !(c.icc && c.icc.category === filters.iccCat)) return false;
+  if (filters.iccCat !== 'all' && !(c.icc && iccParts(c.icc).some(p => p.category === filters.iccCat))) return false;
   if (filters.sealTag !== 'all' && !(c.flexible_category_tags || []).includes(filters.sealTag)) return false;
   return true;
 }
@@ -397,7 +401,7 @@ function renderFilterBar() {
   bar.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => { filters[btn.dataset.toggle] = !filters[btn.dataset.toggle]; refreshCatalogView(); }));
   bar.querySelectorAll('[data-selfilter]').forEach(s => s.addEventListener('change', () => { filters[s.dataset.selfilter] = s.value; refreshCatalogView(); }));
   document.getElementById('filterClearBtn').addEventListener('click', () => {
-    st.grade = null; st.flags = {}; st.search = ''; st.pathway = null;
+    st.grade = null; st.flags = {}; st.search = ''; st.pathway = null; st.favOnly = false;
     filters = { duration: 'all', repeatable: false, diplomaReq: 'all', iccCat: 'all', sealTag: 'all' };
     document.getElementById('searchInput').value = '';
     writeHash(); refreshCatalogView();
@@ -406,6 +410,7 @@ function renderFilterBar() {
 }
 function syncFilterBar() {
   const st = catalogState;
+  syncFavButton();
   document.querySelectorAll('#filterBar [data-grade]').forEach(b => { const on = st.grade === +b.dataset.grade; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
   document.querySelectorAll('#filterBar [data-flag]').forEach(b => { const on = !!st.flags[b.dataset.flag]; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
   document.querySelectorAll('#filterBar [data-duration]').forEach(b => b.classList.toggle('active', filters.duration === b.dataset.duration));
@@ -440,12 +445,43 @@ function courseRowHTML(c) {
   if (gHas(r.length_credits_raw)) meta.push(gEsc(gFormatLength(r.length_credits_raw)));
   const badges = plannerStatusBadges(c).concat(guideBadges(c));
   if (c._review && c._review.length) badges.push('<span class="badge review" title="Needs review">Needs review</span>');
-  return `<div class="course-row" data-id="${c.id}" role="button" tabindex="0"><div><p class="course-title">${gEsc(c.title)}</p><div class="course-meta">${meta.join(' | ')}</div></div><div class="badges">${badges.join('')}</div></div>`;
+  return `<div class="course-row" data-id="${c.id}" role="button" tabindex="0"><div><p class="course-title">${gEsc(c.title)}</p><div class="course-meta">${meta.join(' | ')}</div></div><div class="badges">${badges.join('')}</div>${favButtonHTML(c.id, 'row')}</div>`;
+}
+function favButtonHTML(id, where) {
+  const on = isFavorite(id), c = coursesById[id], t = c ? c.title : 'this course';
+  if (where === 'row') return `<button class="fav-btn${on ? ' on' : ''}" data-fav="${gEsc(id)}" aria-pressed="${on}" aria-label="${on ? 'Remove ' + gEsc(t) + ' from favorites' : 'Add ' + gEsc(t) + ' to favorites'}" title="${on ? 'Remove from favorites' : 'Add to favorites'}">${on ? '\u2665' : '\u2661'}</button>`;
+  return `<button class="fav-toggle${on ? ' on' : ''}" data-fav="${gEsc(id)}" aria-pressed="${on}">${on ? '\u2665 In your favorites (click to remove)' : '\u2661 Add to favorites'}</button>`;
+}
+function bindFavButtons(root) {
+  root.querySelectorAll('[data-fav]').forEach(btn => {
+    btn.addEventListener('click', e => { e.stopPropagation(); toggleFavorite(btn.dataset.fav); });
+  });
+}
+// Re-label every heart on screen, update the count, and refresh the list when "Favorites" is the active filter.
+function syncFavButton() {
+  const n = favorites.filter(id => coursesById[id]).length;
+  const cnt = document.getElementById('favCount'); if (cnt) cnt.textContent = n;
+  const fb = document.getElementById('favFilterBtn');
+  if (fb) { const on = !!catalogState.favOnly; fb.classList.toggle('active', on); fb.setAttribute('aria-pressed', on); fb.firstChild.textContent = (on ? '\u2665 ' : '\u2661 ') + 'Favorites '; }
+}
+function refreshFavoritesUI() {
+  syncFavButton();
+  if (catalogState.favOnly) { refreshCatalogView(); }
+  document.querySelectorAll('[data-fav]').forEach(btn => {
+    const id = btn.dataset.fav, on = isFavorite(id), c = coursesById[id], t = c ? c.title : 'this course';
+    btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on);
+    if (btn.classList.contains('fav-btn')) {
+      btn.textContent = on ? '\u2665' : '\u2661';
+      btn.setAttribute('aria-label', (on ? 'Remove ' : 'Add ') + t + (on ? ' from favorites' : ' to favorites'));
+      btn.title = on ? 'Remove from favorites' : 'Add to favorites';
+    } else btn.textContent = on ? '\u2665 In your favorites (click to remove)' : '\u2661 Add to favorites';
+  });
 }
 function bindRows(root) {
+  bindFavButtons(root);
   root.querySelectorAll('.course-row').forEach(row => {
     row.addEventListener('click', () => openDetail(row.dataset.id));
-    row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(row.dataset.id); } });
+    row.addEventListener('keydown', e => { if (e.target !== row) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(row.dataset.id); } });
   });
 }
 function setCount(n) { const el = document.getElementById('resultCount'); if (el) el.textContent = n + (n === 1 ? ' course' : ' courses'); }
@@ -469,7 +505,9 @@ function renderCatalog() {
     else html += list.map(courseRowHTML).join('');
     html += '</section>';
   });
-  if (!total && st.dept === 'all') html = '<p class="empty-state">No courses match your search and filters. Try removing a filter or searching for a different word.</p>';
+  if (!total && st.dept === 'all') html = st.favOnly && !favorites.length
+    ? '<p class="empty-state">You haven\u2019t saved any favorites yet. Click the heart on a course to save it here. Favorites are just a list for you \u2014 they don\u2019t go on your schedule.</p>'
+    : '<p class="empty-state">No courses match your search and filters. Try removing a filter or searching for a different word.</p>';
   main.innerHTML = html;
   bindRows(main);
   setCount(total);
@@ -509,9 +547,9 @@ function plannerBlock(c) {
   else if (req) inner += `<p><strong>Diploma requirement:</strong> ${gEsc(req)}${c.diploma_requirement_id_fallback ? ' (can also count as ' + gEsc(REQUIREMENT_LABELS[c.diploma_requirement_id_fallback] || c.diploma_requirement_id_fallback) + ' once the first is full)' : ''}</p>`;
   const seals = (c.flexible_category_tags || []).filter(t => SEAL_TAG_LABELS[t]);
   if (seals.length) inner += '<p><strong>Readiness Seal categories:</strong></p><ul>' + seals.map(t => `<li>${gEsc(SEAL_TAG_LABELS[t])}</li>`).join('') + '</ul>';
-  if (c.icc && iccRules && iccRules.categories[c.icc.category]) {
-    const cat = iccRules.categories[c.icc.category];
-    inner += `<p><strong>Indiana College Core:</strong> ${gEsc(cat.label)} | ${c.icc.credit_hours} credit hours${c.icc.vincennes_sourced ? ' (counts toward the 15-credit Vincennes minimum)' : ''}${c.icc.requires_ap_score ? ` | requires a score of ${c.icc.min_ap_score}+ on the AP exam` : ''}${c.icc.is_estimate ? ' (estimate)' : ''}</p>`;
+  if (c.icc && iccRules && iccParts(c.icc).every(pt => iccRules.categories[pt.category])) {
+    const parts = iccParts(c.icc).map(pt => `${gEsc(iccRules.categories[pt.category].label)}${pt.label ? ' (' + gEsc(pt.label) + ')' : ''}: ${c.icc.score_credits ? '3\u20135' : pt.credit_hours} credit hours`).join('; ');
+    inner += `<p><strong>Indiana College Core:</strong> ${parts}${c.icc.vincennes_sourced ? ' (counts toward the 15-credit Vincennes minimum)' : ''}${c.icc.requires_ap_score ? ` | requires a score of ${c.icc.min_ap_score}+ on the AP exam${c.icc.score_credits ? ` (a 3 earns ${c.icc.score_credits['3']} credit hours; a 4 or 5 earns ${c.icc.score_credits['4']})` : ''}` : ''}${c.icc.is_estimate ? ' (estimate)' : ''}</p>`;
   }
   if (c.certifications) {
     const lines = c.certifications.filter(x => x.credential_of_value);
@@ -534,6 +572,7 @@ function openDetail(id, fromHash) {
   html += `<div class="detail-code">${gEsc(c._dept)}${code ? ' · ' + gEsc(code) : ''}</div>`;
   const badges = plannerStatusBadges(c).concat(guideBadges(c)).join('');
   if (badges) html += `<div class="badges">${badges}</div>`;
+  html += `<div class="fav-toggle-row">${favButtonHTML(c.id, 'tray')}</div>`;
   if (gHas(r.description)) html += `<h3>Description</h3><p>${renderRich(r.description)}</p>`;
   html += gBlock('At a Glance', gRow('Grade Level(s)', r.grades_raw) + gRow('Length & Credits', r.length_credits_raw) + maxTimesRow(c) + gPathwayRows(c, link));
   let prereq = gRow('Prerequisite(s)', r.prereq_raw, { rich: link }) + gRow('Co-requisite(s)', r.coreq_raw, { hideEmpty: true, rich: link }) + (gYes(r.approval_raw) ? gRow('Application / Audition / Approval Required', r.approval_raw, { rich: {} }) : '');
@@ -556,6 +595,7 @@ function openDetail(id, fromHash) {
   const content = document.getElementById('detailContent');
   richLinks = [];
   content.innerHTML = html;
+  bindFavButtons(content);
   content.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDetail(a.dataset.goto); }));
   content.querySelectorAll('[data-pathway]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); closeDetail(); showPathway(a.dataset.pathway); }));
   updateAddBtn();

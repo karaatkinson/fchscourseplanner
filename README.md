@@ -95,3 +95,25 @@ Lines above the first table of a guide are read like this:
 | `Department Resources: [Link name](https://...)` | Yes, as clickable links under the department heading | No |
 
 Write each resource as a real hyperlink in the template (Word/Docs: select the words, Insert link). Several links can sit on one line separated by `|`, or use more than one `Department Resources:` line. A line with no link still shows its text, and the guide report lists it as needing a link. Links in a course's Description, Other Notes and prerequisite text also become clickable the same way.
+
+## Prerequisite pop-up (students can add courses out of order)
+
+Adding (or moving) a course whose course prerequisite isn't on the plan opens a pop-up with three choices:
+
+1. **Yes, add it to my plan too:** the prerequisite is placed in the earliest earlier year where it is offered, fits, and its own prerequisites can still go before it (chains such as Calculus, Precalculus, Algebra II, Geometry, Algebra I are filled in automatically; Junior High is used only when needed). It can be moved afterward like any course.
+2. **Yes, I've already taken it:** nothing is added. The course keeps a note ("Prerequisite marked as already taken"), the warning goes away, and the Diploma and College Core tabs say that credit isn't counted.
+3. **No:** the course isn't added.
+
+Only course prerequisites (a specific course, or "one of" several courses) trigger the pop-up; text-only requirements (audition, application, teacher recommendation, test score) never block. A prerequisite planned in a *later* year than the course is still blocked, because that order can't work. Grade-level rules are unchanged.
+
+## Favorites
+
+The heart on each course (catalog row and course panel) saves it to a favorites list that is separate from every schedule and never affects progress. The **Favorites** button next to Filters shows only favorites; click the heart again to remove one. Favorites are saved per plan on the student's device, are included in share links ("Favorite Courses" section), and come along when a shared plan is saved as a copy.
+
+## Indiana College Core (FCHS / Vincennes checklist)
+
+The ICC tab follows the FCHS checklist used with Vincennes University (`data/icc-rules.json`, rev 11/19/2026): seven required categories (Composition 3, Writing 3, Communication 3, Mathematics 3, Lab Science 4, Social Science 3, Humanities 3 = 22 credits) plus 8 credits of ICC electives, 30 in all, with at least 15 from Vincennes dual credit. Each course's placement is in `data/rules.json` (`icc`). A course that covers two college courses uses `parts`, one per category; Dual Credit Composition counts Semester 1 (ENGL 101) as Composition and Semester 2 (ENGL 102) as Writing. Credits a course earns beyond its category's requirement count toward ICC electives.
+
+### How ICC credits are assigned
+
+A class counts in one category only. Dual Credit Composition is the exception: its two college courses are separate parts (Semester 1 Composition, Semester 2 Writing). Within each category the planner picks the combination of classes that meets the requirement with the fewest credits; every other class in that category counts as an ICC elective. Calculus AB (`score_credits` in `data/rules.json`) earns 3 credits with an AP score of 3 and 5 credits with a 4 or 5. The guides' "Indiana College Core" row (for example `Yes; Lab Science` or `Yes; Sem 1: Composition; Sem 2: Writing`) is read and checked against the placements in `rules.json`; any disagreement appears as `icc_guide_mismatch` in the build report. Credit hours stay in `rules.json` because the guides don't list them.

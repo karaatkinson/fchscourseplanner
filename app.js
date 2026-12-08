@@ -59,6 +59,7 @@ function activeProfileName() {
 
 let mode = localStorage.getItem(profileKey('fchs-mode')); // 'quick' | 'builder' | null (not yet chosen)
 let currentGrade = Number(localStorage.getItem(profileKey('fchs-current-grade'))) || 9;
+let favorites = loadFavorites(); // course ids the student saved with the heart (not part of any schedule)
 let yearData = loadYearData(); // { JH: {...}, 9: {schedule, alternates, status}, 10: {...}, 11: {...}, 12: {...} }
 let activeGrade = mode === 'builder' ? currentGrade : 9;
 
@@ -66,6 +67,21 @@ let activeGrade = mode === 'builder' ? currentGrade : 9;
 // schedule-editing logic below reads/writes these two variables directly; switchYear() re-points them.
 let schedule = yearData[activeGrade].schedule;
 let alternates = yearData[activeGrade].alternates;
+
+function loadFavorites() {
+  try {
+    const a = JSON.parse(localStorage.getItem(profileKey('fchs-favorites')) || '[]');
+    return Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
+  } catch (e) { return []; }
+}
+function saveFavorites() { try { localStorage.setItem(profileKey('fchs-favorites'), JSON.stringify(favorites)); } catch (e) {} }
+function isFavorite(id) { return favorites.indexOf(id) !== -1; }
+function toggleFavorite(id) {
+  if (typeof readOnlyPayload !== 'undefined' && readOnlyPayload) return; // shared view is read-only
+  favorites = isFavorite(id) ? favorites.filter(x => x !== id) : favorites.concat([id]);
+  saveFavorites();
+  if (typeof refreshFavoritesUI === 'function') refreshFavoritesUI();
+}
 
 function loadYearData() {
   try {
@@ -161,32 +177,30 @@ function moveToYear(instanceId, targetGrade) {
   if (!gcMove.ok) { alert(gcMove.reason); return; }
   if (!confirmConditionalGrade(gcMove)) return;
 
-  const unmet = unmetPrerequisites(entry.id, targetGrade);
-  if (unmet.length) {
-    alert(`Can't move ${c.title} to ${GRADE_LABELS[targetGrade]} because you haven't taken this by then: ${unmet.join(', ')}.`);
-    return;
-  }
+  resolvePrereqs(entry.id, targetGrade, entry.assumed || [], newAssumed => {
+    if (newAssumed.length) entry.assumed = (entry.assumed || []).concat(newAssumed);
 
-  // Remove from source year
-  if (fromAlternates) yearData[fromGrade].alternates = yearData[fromGrade].alternates.filter(e => e.instanceId !== instanceId);
-  else yearData[fromGrade].schedule = yearData[fromGrade].schedule.filter(e => e.instanceId !== instanceId);
+    // Remove from source year
+    if (fromAlternates) yearData[fromGrade].alternates = yearData[fromGrade].alternates.filter(e => e.instanceId !== instanceId);
+    else yearData[fromGrade].schedule = yearData[fromGrade].schedule.filter(e => e.instanceId !== instanceId);
 
-  // Place into target year: schedule if there's room, otherwise alternates
-  const full = isFullYear(c);
-  const cap = semesterCapForYear(targetGrade);
-  if (full) {
-    if (semesterCountForYear(targetGrade, 1) < cap && semesterCountForYear(targetGrade, 2) < cap) yearData[targetGrade].schedule.push(entry);
-    else yearData[targetGrade].alternates.push(entry);
-  } else {
-    const tSched = yearData[targetGrade].schedule;
-    if (semesterCountForYear(targetGrade, 1) < cap && semesterAllowed(tSched, entry.id, 1)) { entry.semester = 1; tSched.push(entry); }
-    else if (semesterCountForYear(targetGrade, 2) < cap && semesterAllowed(tSched, entry.id, 2)) { entry.semester = 2; tSched.push(entry); }
-    else yearData[targetGrade].alternates.push(entry);
-  }
+    // Place into target year: schedule if there's room, otherwise alternates
+    const full = isFullYear(c);
+    const cap = semesterCapForYear(targetGrade);
+    if (full) {
+      if (semesterCountForYear(targetGrade, 1) < cap && semesterCountForYear(targetGrade, 2) < cap) yearData[targetGrade].schedule.push(entry);
+      else yearData[targetGrade].alternates.push(entry);
+    } else {
+      const tSched = yearData[targetGrade].schedule;
+      if (semesterCountForYear(targetGrade, 1) < cap && semesterAllowed(tSched, entry.id, 1)) { entry.semester = 1; tSched.push(entry); }
+      else if (semesterCountForYear(targetGrade, 2) < cap && semesterAllowed(tSched, entry.id, 2)) { entry.semester = 2; tSched.push(entry); }
+      else yearData[targetGrade].alternates.push(entry);
+    }
 
-  schedule = yearData[activeGrade].schedule;
-  alternates = yearData[activeGrade].alternates;
-  saveAll();
+    schedule = yearData[activeGrade].schedule;
+    alternates = yearData[activeGrade].alternates;
+    saveAll();
+  });
 }
 
 function nextInstanceId() {
@@ -231,21 +245,30 @@ function coursesTakenThroughYear(uptoGrade) {
   });
   return ids;
 }
-function unmetPrerequisites(courseId, targetGrade) {
-  const c = coursesById[courseId];
-  if (!c || !c.prerequisites || !c.prerequisites.length) return [];
+// A prerequisite is identified by a key: the course id, or "any:id1|id2" for "one of these courses".
+function prereqKey(p) { return typeof p === 'string' ? p : 'any:' + (p.courses || []).join('|'); }
+function assumedHas(assumed, key) { return (assumed || []).some(a => a.key === key); }
+// Course prerequisites not yet on the plan by targetGrade. `assumed` = prerequisites the student marked "I've already taken this".
+function unmetPrereqItems(courseId, targetGrade, assumed) {
+  const c = coursesById[courseId], out = [];
+  if (!c || !c.prerequisites || !c.prerequisites.length) return out;
   const taken = coursesTakenThroughYear(targetGrade);
-  const unmet = [];
+  const titleOf = pid => coursesById[pid] ? coursesById[pid].title : pid;
   c.prerequisites.forEach(p => {
+    const key = prereqKey(p);
+    if (assumedHas(assumed, key)) return;
     if (typeof p === 'string') {
-      if (!taken.has(p)) unmet.push(coursesById[p] ? coursesById[p].title : p);
+      if (!taken.has(p)) out.push({ key, courses: [p], title: titleOf(p) });
     } else if (p.type === 'any_of') {
-      const satisfied = (p.courses || []).some(pid => taken.has(pid));
-      if (!satisfied) unmet.push((p.courses || []).map(pid => coursesById[pid] ? coursesById[pid].title : pid).join(' or '));
+      const ids = p.courses || [];
+      if (!ids.some(pid => taken.has(pid))) out.push({ key, courses: ids, title: ids.map(titleOf).join(' or ') });
     }
     // type 'requirement' (audition, teacher recommendation, application, etc.) can't be verified from course data - skipped, never blocks
   });
-  return unmet;
+  return out;
+}
+function unmetPrerequisites(courseId, targetGrade, assumed) {
+  return unmetPrereqItems(courseId, targetGrade, assumed).map(i => i.title);
 }
 
 // Retroactive check: which currently-scheduled courses would lose their only source of a prerequisite if courseId were removed?
@@ -259,6 +282,7 @@ function coursesThatWouldBreak(courseId) {
       const dep = coursesById[e.id];
       if (!dep || !dep.prerequisites) return;
       dep.prerequisites.forEach(p => {
+        if (assumedHas(e.assumed, prereqKey(p))) return; // student said they already took it elsewhere
         if (typeof p === 'string' && p === courseId) {
           broken.push({ id: e.id, title: dep.title, year: g });
         } else if (p.type === 'any_of' && (p.courses || []).includes(courseId)) {
@@ -312,10 +336,6 @@ function canAddInstance(id) {
   const c = coursesById[id];
   const gc = gradeCheck(id, activeGrade);
   if (!gc.ok) return { allowed: false, reason: gc.reason };
-  const unmet = unmetPrerequisites(id, activeGrade);
-  if (unmet.length) {
-    return { allowed: false, reason: `Can't enroll in ${c.title} because you haven't yet taken: ${unmet.join(', ')}.` };
-  }
   if (c.shared_pool && SHARED_POOLS[c.shared_pool]) {
     const pool = SHARED_POOLS[c.shared_pool];
     if (sharedPoolCredits(c.shared_pool) + parseCredits(c) > pool.max_credits) {
@@ -382,33 +402,161 @@ function toggleCourse(id) {
 }
 
 // Explicitly add to the main schedule (this semester's 7-course limit applies)
-function addToSchedule(id) {
+// Where would a new instance of this course land in the active year's schedule?
+function scheduleRoom(id) {
   const c = coursesById[id];
-  const check = canAddInstance(id);
-  if (!check.allowed) { alert(check.reason); return; }
-  if (!confirmConditionalGrade(gradeCheck(id, activeGrade))) return;
-  const entry = { id, semester: 1, instanceId: nextInstanceId() };
-  const full = isFullYear(c);
-  if (full) {
-    if (semesterCount(1) < semesterCap() && semesterCount(2) < semesterCap()) { schedule.push(entry); }
-    else { alert(`Your schedule is full this semester. Remove a course first, or add ${c.title} as an alternate instead.`); return; }
-  } else {
-    if (semesterCount(1) < semesterCap() && semesterAllowed(schedule, id, 1)) schedule.push(entry);
-    else if (semesterCount(2) < semesterCap() && semesterAllowed(schedule, id, 2)) { entry.semester = 2; schedule.push(entry); }
-    else if (c.repeatable && c.repeatable.per_semester_max && (!semesterAllowed(schedule, id, 1) || !semesterAllowed(schedule, id, 2))) { alert(`${c.title} can only be taken once per semester, and it is already in the semesters of this year that have room.`); return; }
-    else { alert(`Your schedule is full this semester. Remove a course first, or add ${c.title} as an alternate instead.`); return; }
+  const fullMsg = `Your schedule is full this semester. Remove a course first, or add ${c.title} as an alternate instead.`;
+  if (isFullYear(c)) {
+    return (semesterCount(1) < semesterCap() && semesterCount(2) < semesterCap()) ? { ok: true, sem: 1 } : { ok: false, msg: fullMsg };
   }
+  if (semesterCount(1) < semesterCap() && semesterAllowed(schedule, id, 1)) return { ok: true, sem: 1 };
+  if (semesterCount(2) < semesterCap() && semesterAllowed(schedule, id, 2)) return { ok: true, sem: 2 };
+  if (c.repeatable && c.repeatable.per_semester_max && (!semesterAllowed(schedule, id, 1) || !semesterAllowed(schedule, id, 2))) {
+    return { ok: false, msg: `${c.title} can only be taken once per semester, and it is already in the semesters of this year that have room.` };
+  }
+  return { ok: false, msg: fullMsg };
+}
+
+// `pre` is set only on the second pass, after the student answered the prerequisite pop-up.
+function addToSchedule(id, pre) {
+  if (!pre) {
+    const check = canAddInstance(id);
+    if (!check.allowed) { alert(check.reason); return; }
+    const room0 = scheduleRoom(id);
+    if (!room0.ok) { alert(room0.msg); return; }
+    if (!confirmConditionalGrade(gradeCheck(id, activeGrade))) return;
+    resolvePrereqs(id, activeGrade, [], assumed => addToSchedule(id, { assumed }));
+    return;
+  }
+  const room = scheduleRoom(id);
+  if (!room.ok) { alert(room.msg); return; }
+  const entry = { id, semester: room.sem, instanceId: nextInstanceId() };
+  if (pre.assumed && pre.assumed.length) entry.assumed = pre.assumed;
+  schedule.push(entry);
   saveAll();
 }
 
 // Explicitly add to Alternates - no semester cap, works even if the schedule still has room
-function addToAlternates(id) {
-  const check = canAddInstance(id);
-  if (!check.allowed) { alert(check.reason); return; }
-  if (!confirmConditionalGrade(gradeCheck(id, activeGrade))) return;
-  alternates.push({ id, semester: 1, instanceId: nextInstanceId() });
+function addToAlternates(id, pre) {
+  if (!pre) {
+    const check = canAddInstance(id);
+    if (!check.allowed) { alert(check.reason); return; }
+    if (!confirmConditionalGrade(gradeCheck(id, activeGrade))) return;
+    resolvePrereqs(id, activeGrade, [], assumed => addToAlternates(id, { assumed }));
+    return;
+  }
+  const entry = { id, semester: 1, instanceId: nextInstanceId() };
+  if (pre.assumed && pre.assumed.length) entry.assumed = pre.assumed;
+  alternates.push(entry);
   saveAll();
 }
+
+/* ---------- Prerequisite pop-up ----------
+   When a course's prerequisite isn't on the plan yet, the student chooses:
+   (1) add the prerequisite to an earlier year too, (2) say they already took it (the course is then marked
+   "prerequisite assumed" and that credit isn't counted in progress), or (3) cancel.
+   A prerequisite already planned for a LATER year is still blocked, because that order can't work. */
+function laterYearHolding(courseIds, grade) {
+  for (const g of ALL_YEAR_KEYS) {
+    if (YEAR_ORDER[g] <= YEAR_ORDER[grade]) continue;
+    const hit = yearData[g].schedule.find(e => courseIds.indexOf(e.id) !== -1);
+    if (hit) return { year: g, title: coursesById[hit.id].title };
+  }
+  return null;
+}
+function canFitInYear(g, c) {
+  const cap = semesterCapForYear(g);
+  return isFullYear(c) ? (semesterCountForYear(g, 1) < cap && semesterCountForYear(g, 2) < cap)
+                       : (semesterCountForYear(g, 1) < cap || semesterCountForYear(g, 2) < cap);
+}
+// Where can this prerequisite go (a year before `beforeGrade`)? Earliest year it is offered where it fits and where its own
+// prerequisites can still go in earlier years; Junior High only as a last resort (a middle schooler can take Algebra I, not Biology).
+function prereqPlacementYear(courseId, beforeGrade, depth) {
+  const c = coursesById[courseId];
+  depth = depth || 0;
+  if (!c || depth > 6) return null;
+  const years = ALL_YEAR_KEYS.filter(g => YEAR_ORDER[g] < YEAR_ORDER[beforeGrade] && g !== JH_KEY).sort((a, b) => YEAR_ORDER[a] - YEAR_ORDER[b]);
+  if (ALL_YEAR_KEYS.indexOf(JH_KEY) !== -1 && YEAR_ORDER[beforeGrade] > YEAR_ORDER[JH_KEY]) years.push(JH_KEY);
+  const chainOk = g => unmetPrereqItems(courseId, g, []).every(item => item.courses.some(pid => prereqPlacementYear(pid, g, depth + 1) != null));
+  const candidates = years.filter(g => {
+    if (g === JH_KEY) return Array.isArray(c.grades) && c.grades.length && Math.min.apply(null, c.grades) <= 9;
+    const gc = gradeCheck(courseId, g);
+    return gc.ok && !gc.conditional && canFitInYear(g, c);
+  });
+  return candidates.find(chainOk) != null ? candidates.find(chainOk) : (candidates.length ? candidates[0] : null);
+}
+function addPrereqCourseToYear(id, year, depth) {
+  const c = coursesById[id];
+  const assumed = [];
+  unmetPrereqItems(id, year, []).forEach(item => {   // its own prerequisites, one more step back
+    let placed = false;
+    if (depth < 6) {
+      for (const pid of item.courses) {
+        const y = prereqPlacementYear(pid, year);
+        if (y != null) { addPrereqCourseToYear(pid, y, depth + 1); placed = true; break; }
+      }
+    }
+    if (!placed) assumed.push({ key: item.key, label: item.title, courses: item.courses });
+  });
+  const entry = { id, semester: 1, instanceId: nextInstanceId() };
+  if (assumed.length) entry.assumed = assumed;
+  const cap = semesterCapForYear(year);
+  if (!isFullYear(c) && semesterCountForYear(year, 1) >= cap) entry.semester = 2;
+  yearData[year].schedule.push(entry);
+}
+function resolvePrereqs(courseId, grade, existingAssumed, next) {
+  yearData[activeGrade] = { schedule, alternates, status: yearData[activeGrade].status }; // sync in-memory edits first
+  const items = unmetPrereqItems(courseId, grade, existingAssumed);
+  if (!items.length) { next([]); return; }
+  const c = coursesById[courseId];
+  for (const it of items) {
+    const later = laterYearHolding(it.courses, grade);
+    if (later) { alert(`${c.title} needs ${it.title}, but ${later.title} is on your ${GRADE_LABELS[later.year]} schedule, which comes after ${GRADE_LABELS[grade]}. Move it to an earlier year first, or remove it.`); return; }
+  }
+  openPrereqModal(c, grade, items, res => {
+    if (res.mode === 'taken') {
+      next(items.map((it, i) => ({ key: it.key, label: coursesById[res.picks[i]] ? coursesById[res.picks[i]].title : it.title, courses: it.courses })));
+      return true;
+    }
+    const plans = items.map((it, i) => ({ it, pick: res.picks[i], year: prereqPlacementYear(res.picks[i], grade) }));
+    const bad = plans.find(p => p.year == null);
+    if (bad) {
+      alert(`There isn't an earlier year with room where ${coursesById[bad.pick] ? coursesById[bad.pick].title : bad.it.title} can go. Choose "I've already taken it" instead, or make room in an earlier year.`);
+      return false;
+    }
+    plans.forEach(p => addPrereqCourseToYear(p.pick, p.year, 0));
+    next([]);
+    return true;
+  });
+}
+let prereqModalState = null;
+function openPrereqModal(c, grade, items, onDone) {
+  const ov = document.getElementById('prereqOverlay');
+  const titleOf = pid => coursesById[pid] ? coursesById[pid].title : pid;
+  const plural = items.length > 1;
+  document.getElementById('prereqTitle').textContent = `Have you taken the prerequisite${plural ? 's' : ''}?`;
+  document.getElementById('prereqIntro').textContent = `${c.title} requires:`;
+  document.getElementById('prereqList').innerHTML = items.map((it, i) => it.courses.length > 1
+    ? `<li><label>One of: <select data-prereq-pick="${i}">${it.courses.map(pid => `<option value="${gEscAttr(pid)}">${gEscHtml(titleOf(pid))}</option>`).join('')}</select></label></li>`
+    : `<li><strong>${gEscHtml(it.title)}</strong></li>`).join('');
+  document.getElementById('prereqAddBtn').innerHTML = `<strong>Yes &mdash; add ${plural ? 'them' : 'it'} to my plan too</strong><span>Puts ${plural ? 'them' : 'it'} in the earliest year ${plural ? 'they fit' : 'it fits'}, so your diploma and college core progress count ${plural ? 'them' : 'it'}. You can move ${plural ? 'them' : 'it'} afterward.</span>`;
+  document.getElementById('prereqTakenBtn').innerHTML = `<strong>Yes &mdash; I&rsquo;ve already taken ${plural ? 'them' : 'it'}</strong><span>Nothing is added. ${gEscHtml(c.title)} gets a note, and that credit isn&rsquo;t counted in your progress.</span>`;
+  document.getElementById('prereqCancelBtn').textContent = `No \u2014 don\u2019t add ${c.title}`;
+  const picks = () => items.map((it, i) => { const sel = ov.querySelector(`[data-prereq-pick="${i}"]`); return sel ? sel.value : it.courses[0]; });
+  const close = () => { ov.style.display = 'none'; document.removeEventListener('keydown', onKey); prereqModalState = null; };
+  const onKey = e => { if (e.key === 'Escape') close(); };
+  const choose = mode => { const r = onDone({ mode, picks: picks() }); if (r !== false) close(); };
+  document.getElementById('prereqAddBtn').onclick = () => choose('add');
+  document.getElementById('prereqTakenBtn').onclick = () => choose('taken');
+  document.getElementById('prereqCancelBtn').onclick = close;
+  document.addEventListener('keydown', onKey);
+  prereqModalState = { close };
+  ov.style.display = 'flex';
+  document.getElementById('prereqAddBtn').focus();
+}
+function gEscHtml(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function gEscAttr(t) { return gEscHtml(t).replace(/"/g, '&quot;'); }
+
 function removeInstance(instanceId) {
   const entry = schedule.find(e => e.instanceId === instanceId);
   if (entry && !confirmRemoval(entry.id)) return; // only warn for real schedule entries - alternates aren't "taken" by anyone
@@ -512,7 +660,9 @@ function initSetup() {
   document.querySelectorAll('#setupGradeStep [data-grade]').forEach(btn => {
     btn.addEventListener('click', () => {
       const g = Number(btn.dataset.grade);
+      persistYearData(); // save whichever year was showing before the switch, so two years never end up sharing one schedule array
       mode = 'builder'; currentGrade = g; activeGrade = g;
+      schedule = yearData[g].schedule; alternates = yearData[g].alternates;
       localStorage.setItem(profileKey('fchs-mode'), 'builder'); localStorage.setItem(profileKey('fchs-current-grade'), String(g));
       GRADES.forEach(yr => { yearData[yr].status = yr < g ? 'completed' : 'planned'; });
       persistYearData();
@@ -551,6 +701,7 @@ function loadActiveProfileState() {
   mode = localStorage.getItem(profileKey('fchs-mode'));
   currentGrade = Number(localStorage.getItem(profileKey('fchs-current-grade'))) || 9;
   yearData = loadYearData();
+  favorites = loadFavorites();
   activeGrade = mode === 'builder' ? currentGrade : 9;
   schedule = yearData[activeGrade].schedule;
   alternates = yearData[activeGrade].alternates;
@@ -625,7 +776,7 @@ function deleteProfile(id) {
 
   if (id === 'default') {
     if (!confirm(`Delete "${getDefaultProfileName()}"? This clears all its schedule data and can't be undone.`)) return;
-    ['fchs-mode', 'fchs-current-grade', 'fchs-yeardata', 'fchs-manual-inputs', 'fchs-instance-counter'].forEach(base => localStorage.removeItem(base));
+    ['fchs-mode', 'fchs-current-grade', 'fchs-yeardata', 'fchs-manual-inputs', 'fchs-instance-counter', 'fchs-favorites'].forEach(base => localStorage.removeItem(base));
     localStorage.removeItem('fchs-default-profile-name');
   } else {
     const profiles = getProfiles();
@@ -633,7 +784,7 @@ function deleteProfile(id) {
     if (!p) return;
     if (!confirm(`Delete ${p.name}'s plan? This can't be undone.`)) return;
     saveProfilesList(profiles.filter(p => p.id !== id));
-    ['fchs-mode', 'fchs-current-grade', 'fchs-yeardata', 'fchs-manual-inputs', 'fchs-instance-counter'].forEach(base => {
+    ['fchs-mode', 'fchs-current-grade', 'fchs-yeardata', 'fchs-manual-inputs', 'fchs-instance-counter', 'fchs-favorites'].forEach(base => {
       localStorage.removeItem(`fchs-profile-${id}-${base}`);
     });
   }
@@ -902,6 +1053,8 @@ function rowHTML(c, entry, opts) {
     ? `<p class="schedule-row-warning">\u26a0 Missing prerequisite: ${opts.unmetPrereqs.join(', ')}</p>` : '')
     + (!gcRow.ok ? `<p class="schedule-row-warning">\u26a0 Not offered in ${GRADE_LABELS[activeGrade]}: this course is for ${c._grades_text || c.grades.join(', ')}.</p>`
       : gcRow.conditional ? `<p class="schedule-row-warning">\u26a0 Grade exception: ${gcRow.note}</p>` : '');
+  const assumedNote = (entry.assumed && entry.assumed.length)
+    ? `<p class="schedule-row-note">\u2139 Prerequisite marked as already taken: ${entry.assumed.map(a => gEscHtml(a.label)).join(', ')}</p>` : '';
   const moveYearSelect = `
     <select class="move-year-select" data-moveyear="${entry.instanceId}">
       <option value="">Move to year&hellip;</option>
@@ -917,6 +1070,7 @@ function rowHTML(c, entry, opts) {
       <div class="schedule-row-main">
         <p class="schedule-row-meta">${tags} &nbsp;|&nbsp; Prerequisites: ${prereqText}</p>
         ${warning}
+        ${assumedNote}
         ${details.length ? `<p class="schedule-row-details">${details.join(' &middot; ')}</p>` : ''}
         ${semToggle}${fullYearToggle}${moveBtn}
       </div>
@@ -935,7 +1089,7 @@ function renderScheduleTray() {
   schedule.forEach(entry => {
     const c = coursesById[entry.id];
     if (!c) return;
-    const unmetPrereqs = unmetPrerequisites(entry.id, activeGrade);
+    const unmetPrereqs = unmetPrerequisites(entry.id, activeGrade, entry.assumed);
     if (entryIsFullYear(entry, c)) {
       sem1Rows.push(rowHTML(c, entry, { showSemToggle: false, showFullYearToggle: hasVariableDuration(c), tagFull: true, unmetPrereqs }));
       sem2Rows.push(rowHTML(c, entry, { showSemToggle: false, showFullYearToggle: hasVariableDuration(c), tagFull: true, unmetPrereqs }));
@@ -1323,39 +1477,77 @@ function computeSeals() {
 /* =========================================================
    INDIANA COLLEGE CORE
    ========================================================= */
+// A course counts toward one category, or (like Dual Credit Composition) is split into parts, one per college course.
+function iccParts(icc) {
+  return icc.parts ? icc.parts : [{ category: icc.category, credit_hours: icc.credit_hours }];
+}
+// AP courses can earn different credit by exam score (e.g. Calculus AB: a 3 earns 3 credits, a 4 or 5 earns 5).
+function iccPartCredits(icc, part, score) {
+  if (icc.score_credits && score !== undefined && icc.score_credits[String(score)] !== undefined) return icc.score_credits[String(score)];
+  return part.credit_hours;
+}
+// A class counts in ONE category (except Dual Credit Composition, whose two college courses are separate parts).
+// Within a category we use the fewest/smallest classes that meet the requirement; every other class counts as an ICC elective.
+function allocateICCCategory(items, required) {
+  const total = items.reduce((n, it) => n + it.credits, 0);
+  if (total < required || items.length > 16) return { used: items, extra: total < required ? [] : [] };
+  let best = null, bestSum = Infinity;
+  for (let mask = 1; mask < (1 << items.length); mask++) {
+    let sum = 0;
+    for (let b = 0; b < items.length; b++) if (mask & (1 << b)) sum += items[b].credits;
+    if (sum >= required && (sum < bestSum || (sum === bestSum && best && bitCount(mask) < bitCount(best)))) { best = mask; bestSum = sum; }
+  }
+  const used = [], extra = [];
+  items.forEach((it, b) => (best & (1 << b) ? used : extra).push(it));
+  return { used, extra };
+}
+function bitCount(n) { let c = 0; while (n) { c += n & 1; n >>= 1; } return c; }
+
 function computeICCProgress() {
   const entries = allYearsSchedules().filter(e => coursesById[e.id] && coursesById[e.id].icc);
   const categoryTotals = {};
-  Object.entries(iccRules.categories).forEach(([k, v]) => { categoryTotals[k] = { earned: 0, label: v.label, min: v.min_credits, max: v.max_credits, contributions: [] }; });
-
-  let totalCredits = 0, vincennesCredits = 0;
+  Object.entries(iccRules.categories).forEach(([k, v]) => { categoryTotals[k] = { earned: 0, label: v.label, min: v.required_credits, contributions: [] }; });
+  const byCategory = {};
   const apCoursesNeedingScore = [];
   const countedCourses = [];
-  const totalContributions = [];
-  const vincennesContributions = [];
 
   entries.forEach(entry => {
     const c = coursesById[entry.id];
     const icc = c.icc;
+    const score = manual.apScores[c.id];
     if (icc.requires_ap_score) {
-      apCoursesNeedingScore.push({ id: c.id, title: c.title, score: manual.apScores[c.id], minScore: icc.min_ap_score });
-      const score = manual.apScores[c.id];
+      apCoursesNeedingScore.push({ id: c.id, title: c.title, score, minScore: icc.min_ap_score, scoreCredits: icc.score_credits || null });
       if (score === undefined || score < icc.min_ap_score) return; // doesn't count yet
     }
-    const cat = categoryTotals[icc.category];
-    const applied = Math.min(icc.credit_hours, Math.max(cat.max - cat.earned, 0));
-    cat.earned += applied;
-    totalCredits += applied;
-    if (icc.vincennes_sourced) vincennesCredits += applied;
-    if (applied > 0) {
-      cat.contributions.push({ title: c.title, credits: applied, year: entry._year, vincennes: icc.vincennes_sourced, isEstimate: icc.is_estimate });
-      totalContributions.push({ title: c.title, credits: applied, year: entry._year, note: cat.label });
-      if (icc.vincennes_sourced) vincennesContributions.push({ title: c.title, credits: applied, year: entry._year, note: cat.label });
-    }
-    countedCourses.push({ id: c.id, title: c.title, credits: applied, vincennes: icc.vincennes_sourced, isEstimate: icc.is_estimate });
+    let courseCredits = 0;
+    iccParts(icc).forEach(part => {
+      if (!categoryTotals[part.category]) return;
+      const credits = iccPartCredits(icc, part, score);
+      courseCredits += credits;
+      (byCategory[part.category] = byCategory[part.category] || []).push({
+        title: part.label ? `${c.title} (${part.label})` : c.title, credits, year: entry._year, vincennes: !!icc.vincennes_sourced, isEstimate: !!icc.is_estimate
+      });
+    });
+    countedCourses.push({ id: c.id, title: c.title, credits: courseCredits, vincennes: icc.vincennes_sourced, isEstimate: icc.is_estimate });
   });
 
-  return { categoryTotals, totalCredits, vincennesCredits, apCoursesNeedingScore, countedCourses, totalContributions, vincennesContributions };
+  const electives = { earned: 0, needed: iccRules.electives_required, contributions: [] };
+  const totalContributions = [], vincennesContributions = [];
+  let totalCredits = 0, vincennesCredits = 0;
+  Object.entries(categoryTotals).forEach(([k, cat]) => {
+    const items = byCategory[k] || [];
+    const { used, extra } = allocateICCCategory(items, cat.min);
+    used.forEach(it => { cat.earned += it.credits; cat.contributions.push(it); });
+    extra.forEach(it => { electives.earned += it.credits; electives.contributions.push({ ...it, title: `${it.title} (${cat.label} is already met)` }); });
+    items.forEach(it => {
+      totalCredits += it.credits;
+      totalContributions.push({ title: it.title, credits: it.credits, year: it.year, note: cat.label });
+      if (it.vincennes) { vincennesCredits += it.credits; vincennesContributions.push({ title: it.title, credits: it.credits, year: it.year, note: cat.label }); }
+    });
+  });
+  const categoriesMet = Object.values(categoryTotals).every(cat => cat.earned >= cat.min);
+
+  return { categoryTotals, electives, categoriesMet, totalCredits, vincennesCredits, apCoursesNeedingScore, countedCourses, totalContributions, vincennesContributions };
 }
 
 function renderICCView() {
@@ -1363,7 +1555,7 @@ function renderICCView() {
   if (!iccRules) { el.innerHTML = `<p class="progress-intro">Loading&hellip;</p>`; return; }
   const r = computeICCProgress();
 
-  let html = `<p class="progress-intro">The Indiana College Core is a 30-credit-hour block of college coursework guaranteed to transfer between Indiana public colleges and universities. This is an estimate based on your dual-credit and AP courses.</p>
+  let html = assumedPrereqNoteHTML() + `<p class="progress-intro">The Indiana College Core is a 30-credit-hour block of college coursework that transfers between Indiana public colleges and universities. At FCHS you earn it through the Vincennes University checklist: 22 credits across seven categories (Composition 3, Writing 3, Communication 3, Mathematics 3, Lab Science 4, Social Science 3, Humanities 3) plus 8 credits of ICC electives. Each class counts in only one category; if a category is already met, that class counts as an ICC elective. This is an estimate based on your dual-credit and AP courses.</p>
   <p class="progress-intro">At least 15 of the 30 credits must come directly through Vincennes University dual credit. Ivy Tech and AP credits don't count toward that 15-credit minimum, even though they can count toward the overall 30. To earn the ICC, you must keep a 2.0 average across the courses in your College Core block.</p>
   <p class="progress-intro">Always confirm your final plan with your counselor.</p>`;
 
@@ -1383,14 +1575,20 @@ function renderICCView() {
 
   html += `<h2 class="progress-section-title">By Category <span class="coming-soon">(click a card to see which courses count)</span></h2><div class="diploma-grid">`;
   Object.entries(r.categoryTotals).forEach(([catKey, cat]) => {
-    const pct = Math.min(100, Math.round((cat.earned / cat.max) * 100));
+    const pct = Math.min(100, Math.round((cat.earned / cat.min) * 100));
     const meetsMin = cat.earned >= cat.min;
     html += `<div class="prog-card" data-icccat="${catKey}" style="cursor:pointer;">
-      <p class="prog-card-title">${cat.label}<span class="prog-card-count">${cat.earned} cr.</span></p>
+      <p class="prog-card-title">${cat.label}<span class="prog-card-count">${cat.earned} / ${cat.min} cr.</span></p>
       <div class="prog-bar-track"><div class="prog-bar-fill${meetsMin ? ' complete' : ''}" style="width:${pct}%;"></div></div>
-      <p class="prog-subitems">${meetsMin ? '<span class="met">\u2713 3-credit minimum met</span>' : `<span class="unmet">\u2013 Need ${cat.min - cat.earned} more credit${cat.min - cat.earned === 1 ? '' : 's'}</span>`} <span style="opacity:0.7;">(max ${cat.max} counted)</span></p>
+      <p class="prog-subitems">${meetsMin ? `<span class="met">\u2713 ${cat.min}-credit requirement met</span>` : `<span class="unmet">\u2013 Need ${cat.min - cat.earned} more credit${cat.min - cat.earned === 1 ? '' : 's'}</span>`}</p>
     </div>`;
   });
+  const el8 = r.electives, elPct = Math.min(100, Math.round((el8.earned / el8.needed) * 100));
+  html += `<div class="prog-card" data-icccat="electives" style="cursor:pointer;">
+      <p class="prog-card-title">ICC Electives<span class="prog-card-count">${el8.earned} / ${el8.needed} cr.</span></p>
+      <div class="prog-bar-track"><div class="prog-bar-fill${el8.earned >= el8.needed ? ' complete' : ''}" style="width:${elPct}%;"></div></div>
+      <p class="prog-subitems">${el8.earned >= el8.needed ? '<span class="met">\u2713 Elective credits met</span>' : `<span class="unmet">\u2013 Need ${el8.needed - el8.earned} more credit${el8.needed - el8.earned === 1 ? '' : 's'} from any checklist course</span>`}</p>
+    </div>`;
   html += `</div>`;
 
   if (r.apCoursesNeedingScore.length) {
@@ -1400,7 +1598,7 @@ function renderICCView() {
       <div class="manual-grid">
         ${r.apCoursesNeedingScore.map(c => `
           <div class="manual-field">
-            <label for="ap-${c.id}">${c.title} (need ${c.minScore}+)</label>
+            <label for="ap-${c.id}">${c.title} (need ${c.minScore}+${c.scoreCredits ? '; a 3 earns ' + c.scoreCredits['3'] + ' credits, a 4 or 5 earns ' + c.scoreCredits['4'] : ''})</label>
             <input type="number" id="ap-${c.id}" data-ap-score="${c.id}" min="1" max="5" value="${manual.apScores[c.id] ?? ''}">
           </div>`).join('')}
       </div>
@@ -1422,10 +1620,29 @@ function renderICCView() {
     const cardEl = el.querySelector(`[data-icccat="${catKey}"]`);
     if (cardEl) cardEl.addEventListener('click', () => openRequirementTray(cat.label, { earned: cat.earned, needed: cat.min, contributions: cat.contributions }));
   });
+  const elCard = el.querySelector('[data-icccat="electives"]');
+  if (elCard) elCard.addEventListener('click', () => openRequirementTray('ICC Electives', { earned: r.electives.earned, needed: r.electives.needed, contributions: r.electives.contributions }));
   const totalCard = el.querySelector('[data-icctotal="total"]');
   if (totalCard) totalCard.addEventListener('click', () => openRequirementTray('Total ICC Credits', { earned: r.totalCredits, needed: 30, contributions: r.totalContributions }));
   const vinCard = el.querySelector('[data-icctotal="vincennes"]');
   if (vinCard) vinCard.addEventListener('click', () => openRequirementTray('Vincennes-Sourced Credits', { earned: r.vincennesCredits, needed: 15, contributions: r.vincennesContributions }));
+}
+
+// Prerequisites the student marked "already taken" that are not on any year's schedule: their credit is not counted in progress.
+function assumedPrereqLabels() {
+  const onPlan = new Set();
+  ALL_YEAR_KEYS.forEach(g => yearData[g].schedule.forEach(e => onPlan.add(e.id)));
+  const out = [];
+  ALL_YEAR_KEYS.forEach(g => yearData[g].schedule.forEach(e => (e.assumed || []).forEach(a => {
+    if ((a.courses || []).some(id => onPlan.has(id))) return;
+    if (out.indexOf(a.label) === -1) out.push(a.label);
+  })));
+  return out;
+}
+function assumedPrereqNoteHTML() {
+  const labels = assumedPrereqLabels();
+  if (!labels.length) return '';
+  return `<p class="progress-note">\u2139 You marked ${labels.map(gEscHtml).join(', ')} as already taken, so ${labels.length > 1 ? 'those courses are' : 'that course is'} not counted in the totals below. Add ${labels.length > 1 ? 'them' : 'it'} to a year in your plan to include the credit.</p>`;
 }
 
 function renderProgressView() {
@@ -1433,7 +1650,7 @@ function renderProgressView() {
   const catTotals = computeDiplomaProgress();
   const seals = computeSeals();
 
-  let html = `<p class="progress-intro">This is an estimate based on the courses in your schedule${mode === 'builder' ? ' across all four years' : ''}. Credit-based items update automatically as you add or remove courses; a few things (GPA, test scores, attendance, work hours) can't be read from a course list, so enter those yourself below. Always confirm your final plan with your counselor.</p>`;
+  let html = assumedPrereqNoteHTML() + `<p class="progress-intro">This is an estimate based on the courses in your schedule${mode === 'builder' ? ' across all four years' : ''}. Credit-based items update automatically as you add or remove courses; a few things (GPA, test scores, attendance, work hours) can't be read from a course list, so enter those yourself below. Always confirm your final plan with your counselor.</p>`;
 
   html += `<h2 class="progress-section-title">Indiana Diploma Requirements <span class="coming-soon">(click a card to see which courses count)</span></h2>`;
   html += `<div class="diploma-grid">`;
@@ -1597,8 +1814,8 @@ function buildPrintICCPage() {
   if (!iccRules) return '';
   const r = computeICCProgress();
   const catRows = Object.values(r.categoryTotals).map(cat =>
-    `<tr><td>${cat.label}</td><td>${cat.earned} cr.</td><td>min ${cat.min}, max ${cat.max}</td></tr>`
-  ).join('');
+    `<tr><td>${cat.label}</td><td>${cat.earned} cr.</td><td>${cat.min} required</td></tr>`
+  ).join('') + `<tr><td>ICC Electives</td><td>${r.electives.earned} cr.</td><td>${r.electives.needed} required</td></tr>`;
   return `<div class="print-page">
     ${printHeaderHTML()}
     <p class="print-section-title">Indiana College Core Progress</p>
@@ -1661,7 +1878,7 @@ function decodeShareData(str) {
 }
 function buildSharePayload() {
   yearData[activeGrade] = { schedule, alternates, status: yearData[activeGrade].status };
-  return { v: 1, name: activeProfileName(), mode, currentGrade, yearData, manual };
+  return { v: 1, name: activeProfileName(), mode, currentGrade, yearData, manual, favorites };
 }
 function generateShareLink() {
   const encoded = encodeShareData(buildSharePayload());
@@ -1707,6 +1924,7 @@ function enterReadOnlyView() {
   mode = readOnlyPayload.mode;
   currentGrade = readOnlyPayload.currentGrade;
   yearData = readOnlyPayload.yearData;
+  favorites = Array.isArray(readOnlyPayload.favorites) ? readOnlyPayload.favorites.filter(x => typeof x === 'string') : [];
   ALL_YEAR_KEYS.forEach(g => { if (!yearData[g]) yearData[g] = { schedule: [], alternates: [], status: 'planned' }; });
   activeGrade = mode === 'builder' ? currentGrade : 9;
   schedule = yearData[activeGrade].schedule;
@@ -1752,6 +1970,9 @@ function renderReadOnlyView() {
     </div>`;
   });
 
+  const favTitles = favorites.map(id => coursesById[id]).filter(Boolean).map(c => `<li>${gEscHtml(c.title)}</li>`);
+  if (favTitles.length) html += `<div class="ro-section"><h2 class="ro-section-title">Favorite Courses</h2><ul>${favTitles.join('')}</ul></div>`;
+
   if (diplomaRules) {
     const catTotals = computeDiplomaProgress();
     const seals = computeSeals();
@@ -1766,7 +1987,7 @@ function renderReadOnlyView() {
 
   if (iccRules) {
     const r = computeICCProgress();
-    const catRows = Object.values(r.categoryTotals).map(cat => `<tr><td>${cat.label}</td><td>${cat.earned} cr.</td></tr>`).join('');
+    const catRows = Object.values(r.categoryTotals).map(cat => `<tr><td>${cat.label}</td><td>${cat.earned} / ${cat.min} cr.</td></tr>`).join('') + `<tr><td>ICC Electives</td><td>${r.electives.earned} / ${r.electives.needed} cr.</td></tr>`;
     html += `<div class="ro-section">
       <h2 class="ro-section-title">Indiana College Core Progress</h2>
       <p class="ro-meta">Total: ${r.totalCredits} / 30 &nbsp;|&nbsp; Vincennes-sourced: ${r.vincennesCredits} / 15</p>
@@ -1815,6 +2036,7 @@ function writeProfileData(id, payload) {
   write('fchs-current-grade', String(payload.currentGrade || 9));
   write('fchs-yeardata', JSON.stringify(payload.yearData));
   write('fchs-manual-inputs', JSON.stringify({ ...MANUAL_DEFAULTS, ...(payload.manual || {}) }));
+  write('fchs-favorites', JSON.stringify(Array.isArray(payload.favorites) ? payload.favorites : []));
 }
 function saveSharedAsNewProfile(name) {
   const id = 'p' + Date.now() + Math.floor(Math.random() * 1000);
