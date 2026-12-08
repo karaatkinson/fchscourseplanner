@@ -1,34 +1,35 @@
 # **Visual Arts Department \| Course Overview**
 
 **Department:** Visual Arts     **School Year:** 2027–2028  
+\*\*Department Resources: [Visual Arts Department Course Offerings Slides 2027-2028](https://docs.google.com/presentation/d/1PBZBIfC10m9UC9HkAtmp-i0p2cdq-fWuYfTvLrPRPuk/edit?slide=id.g2fee8af7a5d_0_51#slide=id.g2fee8af7a5d_0_51)  
 \*Unless a specific level is named, any level of a prerequisite course (regular or Honors) meets the requirement.
 
 ## **Department Course Overview Table**
 
-| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | NCAA |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| Introduction to 2 Dimensional Art | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | None | No | No | No |
-| Advanced 2 Dimensional Art | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 2 Dimensional Art | No | No | No |
-| Photography | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 2 Dimensional Art | No | No | No |
-| Printmaking | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 2 Dimensional Art OR Introduction to 3 Dimensional Art | No | No | No |
-| Visual Communication | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 2 Dimensional Art | No | No | No |
-| Drawing I / Painting I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Advanced 2 Dimensional Art – C or better | No | No | No |
-| Drawing II / Painting II | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Drawing I / Painting I and teacher approval | No | No | No |
-| AP Drawing | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | 2 years of 2D Art \+ teacher approval | No | Yes | No |
-| AP 2 Dimensional Design | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | 2 years of 2D Art \+ teacher approval | No | Yes | No |
-| Drawing III / Painting III | N/A | N/A | 12 | 2 sem / 2 cr | 1 | Drawing II / Painting II and teacher approval | No | No | No |
-| Introduction to 3 Dimensional Art | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | None | No | No | No |
-| Advanced 3 Dimensional Art | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 3 Dimensional Art | No | No | No |
-| Fiber Arts | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 3 Dimensional Art OR Introduction to 2D Art | No | No | No |
-| Jewelry | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 3 Dimensional Art OR Introduction to 2D Art | No | No | No |
-| Ceramics I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Advanced 3 Dimensional Art – C or better | No | No | No |
-| Sculpture I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Advanced 3 Dimensional Art – C or better | No | No | No |
-| Ceramics II | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Ceramics I – C or better | No | No | No |
-| Sculpture II | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Sculpture I – C or better | No | No | No |
-| AP 3 Dimensional Design | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | 2 years of 3D Art \+ teacher approval | No | Yes | No |
-| Ceramics III | N/A | N/A | 12 | 2 sem / 2 cr | 1 | Ceramics II and teacher approval | No | No | No |
-| Sculpture III | N/A | N/A | 12 | 2 sem / 2 cr | 1 | Sculpture II and teacher approval | No | No | No |
-| Art Appreciation – Dual Credit | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None | Yes | No | No |
+| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | Indiana College Core | NCAA |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| Introduction to 2 Dimensional Art | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | None | No | No |  | No |
+| Advanced 2 Dimensional Art | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 2 Dimensional Art | No | No |  | No |
+| Photography | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 2 Dimensional Art | No | No |  | No |
+| Printmaking | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 2 Dimensional Art OR Introduction to 3 Dimensional Art | No | No |  | No |
+| Visual Communication | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 2 Dimensional Art | No | No |  | No |
+| Drawing I / Painting I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Advanced 2 Dimensional Art – C or better | No | No |  | No |
+| Drawing II / Painting II | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Drawing I / Painting I and teacher approval | No | No |  | No |
+| AP Drawing | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | 2 years of 2D Art \+ teacher approval | No | Yes | Yes | No |
+| AP 2 Dimensional Design | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | 2 years of 2D Art \+ teacher approval | No | Yes |  | No |
+| Drawing III / Painting III | N/A | N/A | 12 | 2 sem / 2 cr | 1 | Drawing II / Painting II and teacher approval | No | No |  | No |
+| Introduction to 3 Dimensional Art | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | None | No | No |  | No |
+| Advanced 3 Dimensional Art | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 3 Dimensional Art | No | No |  | No |
+| Fiber Arts | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 3 Dimensional Art OR Introduction to 2D Art | No | No |  | No |
+| Jewelry | N/A | N/A | 9–12 | 1 sem / 1 cr | 1 | Introduction to 3 Dimensional Art OR Introduction to 2D Art | No | No |  | No |
+| Ceramics I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Advanced 3 Dimensional Art – C or better | No | No |  | No |
+| Sculpture I | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Advanced 3 Dimensional Art – C or better | No | No |  | No |
+| Ceramics II | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Ceramics I – C or better | No | No |  | No |
+| Sculpture II | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | Sculpture I – C or better | No | No |  | No |
+| AP 3 Dimensional Design | N/A | N/A | 11–12 | 2 sem / 2 cr | 1 | 2 years of 3D Art \+ teacher approval | No | Yes |  | No |
+| Ceramics III | N/A | N/A | 12 | 2 sem / 2 cr | 1 | Ceramics II and teacher approval | No | No |  | No |
+| Sculpture III | N/A | N/A | 12 | 2 sem / 2 cr | 1 | Sculpture II and teacher approval | No | No |  | No |
+| Art Appreciation – Dual Credit | N/A | N/A | 10–12 | 1 sem / 1 cr | 1 | None | Yes | No | Yes | No |
 
 # 
 
@@ -250,8 +251,9 @@
 | **Partnering University** | N/A |
 | **College Course Code(s) & Title(s)** | N/A |
 | **Dual Credit Eligibility (GPA/test scores)** | N/A |
+| **Indiana College Core** | Yes; Humanities |
 | **FC / State Course Code** | 4048  |
-| **Other Notes / Footnotes** |  |
+| **Other Notes / Footnotes** | Must earn a 3, 4, or 5 on AP Exam to earn ICC credit. |
 | **School Year This Applies To** | 2027–2028 |
 
 # 
@@ -642,6 +644,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | ARTT 110 Art Appreciation – EC Edition (3 credits) |
 | **Dual Credit Eligibility (GPA/test scores)** | Junior/Senior with 2.7+ unweighted GPA, OR Vincennes Accuplacer testing |
+| **Indiana College Core** | Yes; Humanities |
 | **FC / State Course Code** | 4260 |
 | **Other Notes / Footnotes** | Includes a local museum visit. No prior art experience needed. Dual credit is available to juniors and seniors who meet the eligibility requirements. |
 | **School Year This Applies To** | 2027–2028 |
