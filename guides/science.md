@@ -1,6 +1,7 @@
 # **Science Department \| Course Overview**
 
 **Department:** Science     **School Year:** 2027–2028  
+\*\*Department Resources: [Science Department Course Offerings 2027-2028](https://docs.google.com/presentation/d/16QC6lsqXsU7vRinG-_0aQnasz57UWpX-60n-izjjeaA/edit?slide=id.g1a851d4b536_0_431#slide=id.g1a851d4b536_0_431)  
 \*Unless a specific level is named, any level of a prerequisite course (regular or Honors) meets the requirement.
 
 ## **Department Course Overview Table**
@@ -460,7 +461,7 @@
 | **Length & Credits** | 2 semesters / 2 credits |
 | **Course may be taken up to \[X\] times** | 1 |
 | **Pathway / Sequence** | N/A |
-| **Prerequisite(s)** | Chemistry I and Algebra II; Recommended: Chemistry I Honors and Algebra II Honors |
+| **Prerequisite(s)** | Chemistry I and Algebra II; Recommended: Chemistry I – Honors and Algebra II Honors |
 | **Co-requisite(s)** | N/A |
 | **NCAA Approved** | Yes |
 | **Application / Audition / Approval Required** | No |
