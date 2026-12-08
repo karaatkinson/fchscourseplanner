@@ -117,3 +117,7 @@ The ICC tab follows the FCHS checklist used with Vincennes University (`data/icc
 ### How ICC credits are assigned
 
 A class counts in one category only. Dual Credit Composition is the exception: its two college courses are separate parts (Semester 1 Composition, Semester 2 Writing). Within each category the planner picks the combination of classes that meets the requirement with the fewest credits; every other class in that category counts as an ICC elective. Calculus AB (`score_credits` in `data/rules.json`) earns 3 credits with an AP score of 3 and 5 credits with a 4 or 5. The guides' "Indiana College Core" row (for example `Yes; Lab Science` or `Yes; Sem 1: Composition; Sem 2: Writing`) is read and checked against the placements in `rules.json`; any disagreement appears as `icc_guide_mismatch` in the build report. Credit hours stay in `rules.json` because the guides don't list them.
+
+## First-visit tour
+
+`tour.js` runs a short guided tour (a spotlight plus a card with Next / Back / Skip) once, right after a student picks a grade or on a returning visit that has never seen it. It replaces the old "How this site works" window. The "Take the tour" button in the header replays it, and Escape or "Skip tour" closes it. Whether it has been seen is stored in `localStorage` under `fchs-tour-seen`. The steps are plain data at the top of `tour.js` (`TOUR_STEPS`; seven steps, including one for My Plan): change `title`, `text`, or the CSS selectors in `targets` / `firstOf` to edit them. It does not run on shared read-only links.

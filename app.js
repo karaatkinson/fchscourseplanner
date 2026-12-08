@@ -654,7 +654,7 @@ function initSetup() {
     overlay.style.display = 'flex';
   } else {
     overlay.style.display = 'none';
-    showHelpPopup(); // returning visit - show the how-to-use reminder every time
+    showHelpPopup(); // returning visit - the tour only runs if it has never been seen
   }
 
   document.querySelectorAll('#setupGradeStep [data-grade]').forEach(btn => {
@@ -672,12 +672,11 @@ function initSetup() {
   document.getElementById('changePlanBtn').addEventListener('click', () => {
     overlay.style.display = 'flex';
   });
-  document.getElementById('helpCloseBtn').addEventListener('click', () => {
-    document.getElementById('helpOverlay').style.display = 'none';
-  });
+  document.getElementById('tourBtn').addEventListener('click', () => window.FCTour.start());
 }
+// The how-to-use help window was replaced by the guided tour: it starts once on a first visit (or from "Take the tour").
 function showHelpPopup() {
-  document.getElementById('helpOverlay').style.display = 'flex';
+  if (window.FCTour) window.FCTour.maybeStart();
 }
 function finishSetup() {
   document.getElementById('setupOverlay').style.display = 'none';
@@ -1932,7 +1931,6 @@ function enterReadOnlyView() {
   manual = { ...MANUAL_DEFAULTS, ...(readOnlyPayload.manual || {}) };
 
   document.getElementById('setupOverlay').style.display = 'none';
-  document.getElementById('helpOverlay').style.display = 'none';
   document.getElementById('catalogView').style.display = 'none';
   document.getElementById('progressView').style.display = 'none';
   document.getElementById('iccView').style.display = 'none';

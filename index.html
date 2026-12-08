@@ -30,21 +30,6 @@
   </div>
 </div>
 
-<div class="setup-overlay" id="helpOverlay" style="display:none;">
-  <div class="setup-card">
-    <img src="assets/logo.png" alt="Franklin Central High School" class="setup-logo">
-    <h2>How this site works</h2>
-    <ul class="help-list">
-      <li><strong>Course Catalog</strong> | browse by department, search, or filter (AP, dual credit, pathway, and more). Click a course to see full details.</li>
-      <li><strong>My Schedule</strong> | click "Add to Schedule" on any course. It lands in Semester 1 or 2 automatically; toggle S1/S2 to move it. More than 7 in a semester goes to Alternatives.</li>
-      <li><strong>Year tabs</strong> | Junior High through 12th Grade, each with its own schedule. Mark past years as completed to log real credit.</li>
-      <li><strong>Indiana Diploma Progress</strong> | see how your planned courses add up against graduation requirements and readiness seals. Click any requirement to see exactly which courses count toward it.</li>
-      <li><strong>Indiana College Core</strong> | tracks dual-credit and AP progress toward the 30-credit college certificate.</li>
-    </ul>
-    <button class="setup-option" id="helpCloseBtn" style="text-align:center;font-weight:600;color:var(--blue);">Got it</button>
-  </div>
-</div>
-
 <header class="masthead">
   <div class="masthead-inner">
     <a href="./" id="homeLink" class="masthead-home" aria-label="Home: back to the Course Catalog" title="Home"><img src="assets/logo.png" alt="Franklin Central High School" class="masthead-logo"></a>
@@ -56,6 +41,7 @@
   <div class="masthead-actions">
     <button class="who-btn" id="whoBtn">&#128100; <span id="whoBtnLabel">My Plan</span></button>
     <button class="change-plan-btn" id="changePlanBtn">Change Grade</button>
+    <button class="change-plan-btn" id="tourBtn">Take the tour</button>
     <button class="print-btn" id="printOpenBtn">Print / Save</button>
     <button class="print-btn" id="shareOpenBtn" style="background:var(--gold);color:var(--ink);">Share Link</button>
   </div>
@@ -256,6 +242,7 @@
 <script src="guides-parser.js"></script>
 <script src="guides-builder.js"></script>
 <script src="catalog.js"></script>
+<script src="tour.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
