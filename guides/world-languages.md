@@ -5,24 +5,24 @@
 
 ## **Department Course Overview Table**
 
-| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | NCAA |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| French I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None; Recommended: C or better in English | No | No | Yes |
-| German I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None; Recommended: C or better in English | No | No | Yes |
-| Spanish I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None; Recommended: C or better in English | No | No | Yes |
-| French II | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | French I (2 credits) | No | No | Yes |
-| German II | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | German I (2 credits) | No | No | Yes |
-| Spanish II | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | Spanish I (2 credits) | No | No | Yes |
-| Spanish III | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | Spanish II (2 credits) | No | No | Yes |
-| French III Honors | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | French II (2 credits) \+ teacher rec.; Rec.: B or higher | No | No | Yes |
-| German III Honors | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | German II (2 credits) \+ teacher rec.; Rec.: B or higher | No | No | Yes |
-| Spanish III Honors / Dual Credit | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Spanish II (2 credits) \+ teacher rec.; Rec.: B or higher | Yes | No | Yes |
-| French IV Honors | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | French III Honors (2 credits) | No | No | Yes |
-| German IV Honors | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | German III Honors (2 credits) | No | No | Yes |
-| Spanish IV Dual Credit | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | C or better in both semesters of Spanish III DC (or PTS2 70+) | Yes | No | Yes |
-| American Sign Language I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None | No | No | Yes |
-| American Sign Language II | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | ASL I (2 credits) | No | No | Yes |
-| American Sign Language III Honors | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | ASL II (2 credits) | No | No | Yes |
+| Course Title | Pathway | WBL Hours | Grade(s) | Length/Credits | Max Times | \*Prereq (short) | Dual Credit | Advanced Placement | Indiana College Core | NCAA |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| French I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None; Recommended: C or better in English | No | No |  | Yes |
+| German I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None; Recommended: C or better in English | No | No |  | Yes |
+| Spanish I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None; Recommended: C or better in English | No | No |  | Yes |
+| French II | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | French I (2 credits) | No | No |  | Yes |
+| German II | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | German I (2 credits) | No | No |  | Yes |
+| Spanish II | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | Spanish I (2 credits) | No | No |  | Yes |
+| Spanish III | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | Spanish II (2 credits) | No | No |  | Yes |
+| French III Honors | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | French II (2 credits) \+ teacher rec.; Rec.: B or higher | No | No |  | Yes |
+| German III Honors | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | German II (2 credits) \+ teacher rec.; Rec.: B or higher | No | No |  | Yes |
+| Spanish III Honors / Dual Credit | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | Spanish II (2 credits) \+ teacher rec.; Rec.: B or higher | Yes | No | Yes | Yes |
+| French IV Honors | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | French III Honors (2 credits) | No | No |  | Yes |
+| German IV Honors | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | German III Honors (2 credits) | No | No |  | Yes |
+| Spanish IV Dual Credit | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | C or better in both semesters of Spanish III DC (or PTS2 70+) | Yes | No |  | Yes |
+| American Sign Language I | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | None | No | No |  | Yes |
+| American Sign Language II | N/A | N/A | 9–12 | 2 sem / 2 cr | 1 | ASL I (2 credits) | No | No |  | Yes |
+| American Sign Language III Honors | N/A | N/A | 10–12 | 2 sem / 2 cr | 1 | ASL II (2 credits) | No | No |  | Yes |
 
 # 
 
@@ -294,6 +294,7 @@
 | **Partnering University** | Vincennes University |
 | **College Course Code(s) & Title(s)** | SPAN 101 & SPAN 103 Spanish Level I & II (8 credits; SPAN 101 fall, SPAN 103 spring) |
 | **Dual Credit Eligibility (GPA/test scores)** | SPAN 101: two years of high school Spanish (sophomores may enroll); SPAN 103: SPAN 101 with a grade of C or better |
+| **Indiana College Core** | Yes; Humanities |
 | **FC / State Course Code** | 2124 |
 | **Other Notes / Footnotes** | Weighted (Honors) course. Online textbook and activities are provided for practice outside of class. Students with prior experience or knowledge of the language may be tested for placement into the appropriate level (placement testing is offered only during the first three weeks of each semester). |
 | **School Year This Applies To** | 2027–2028 |
