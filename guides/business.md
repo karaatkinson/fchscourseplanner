@@ -178,7 +178,7 @@
 | **Prerequisite(s)** | Management Fundamentals |
 | **Co-requisite(s)** | Accounting Fundamentals (may be taken as a pre- or co-requisite) |
 | **NCAA Approved** | No |
-| **Application / Audition / Approval Required** | Yes — student application required ([application link](https://forms.gle/1CU73a7mWVbNhVV27)) |
+| **Application / Audition / Approval Required** | Yes — student application required ([application link](https://docs.google.com/forms/d/e/1FAIpQLScCy3Py47rq7tGJkYO2F1muVkBOBae-7IeM22VvnjwL7Qo8_Q/viewform?usp=publish-editor)) |
 | **Expected Work-Based Learning Hours** | 135 |
 | **AP Course / AP Exam Required** | No |
 | **Required Texts / Novels / Major Works** | N/A |
