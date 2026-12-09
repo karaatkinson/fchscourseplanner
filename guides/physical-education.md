@@ -1,6 +1,7 @@
 # **Physical Education Department \| Course Overview**
 
-**Department:** Physical Education     **School Year:** 2027–2028
+**Department:** Physical Education     **School Year:** 2027–2028  
+\*\*Department Resources: [PE Course Review Slides](https://docs.google.com/presentation/d/19tK9N2f-XpO2XQZYmtneHyv5f7w8YrEeNT09SuPDb4A/edit?slide=id.p#slide=id.p)
 
 ## **Department Course Overview Table**
 
