@@ -1,6 +1,7 @@
 # **Family and Consumer Sciences Department \| Course Overview**
 
 **Department:** Family and Consumer Sciences     **School Year:** 2027–2028  
+\*\*Department Resources: [FACS Department Course One-Pager](https://canva.link/ljqlgzwkadbwiyx)  
 \*Unless a specific level is named, any level of a prerequisite course (regular or Honors) meets the requirement.
 
 ## **Department Course Overview Table**
