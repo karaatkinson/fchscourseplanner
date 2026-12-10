@@ -179,8 +179,8 @@
 | **Length & Credits** | 2 semesters / 2 credits |
 | **Course may be taken up to \[X\] times** | 1 |
 | **Pathway / Sequence** | Culinary Arts – Baking and Pastry — Capstone; follows Culinary Arts |
-| **Prerequisite(s)** | Culinary Arts (pre- or co-requisite) |
-| **Co-requisite(s)** | Culinary Arts (may be taken at the same time) |
+| **Prerequisite(s)** | Culinary Arts |
+| **Co-requisite(s)** | none |
 | **NCAA Approved** | No |
 | **Application / Audition / Approval Required** | No |
 | **Work-Based Learning Hours** | N/A |
